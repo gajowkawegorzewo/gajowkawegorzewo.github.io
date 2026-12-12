@@ -81,8 +81,8 @@
       "source": "Alohacamp"
     },
     {
-      "from": "2026-12-09",
-      "to": "2029-06-12",
+      "from": "2026-12-10",
+      "to": "2029-06-13",
       "source": "Airbnb+Booking+Alohacamp"
     }
   ],
@@ -113,8 +113,8 @@
       "source": "Alohacamp"
     },
     {
-      "from": "2026-12-11",
-      "to": "2026-12-12",
+      "from": "2026-12-12",
+      "to": "2026-12-13",
       "source": "Airbnb"
     },
     {
@@ -128,8 +128,8 @@
       "source": "Booking"
     },
     {
-      "from": "2027-12-11",
-      "to": "2029-12-12",
+      "from": "2027-12-12",
+      "to": "2029-12-13",
       "source": "Airbnb+Alohacamp"
     }
   ],
@@ -196,13 +196,13 @@
     },
     {
       "from": "2027-01-11",
-      "to": "2029-12-12",
+      "to": "2029-12-13",
       "source": "Booking+Airbnb+Alohacamp"
     }
   ],
   "Leśne pogaduchy": [
     {
-      "from": "2026-12-11",
+      "from": "2026-12-12",
       "to": "2026-12-14",
       "source": "Booking"
     },
@@ -218,7 +218,7 @@
     },
     {
       "from": "2027-04-01",
-      "to": "2028-06-11",
+      "to": "2028-06-12",
       "source": "Booking"
     }
   ]
