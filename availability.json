@@ -123,6 +123,11 @@
       "source": "Airbnb"
     },
     {
+      "from": "2027-05-20",
+      "to": "2027-05-24",
+      "source": "Booking"
+    },
+    {
       "from": "2027-06-11",
       "to": "2027-06-13",
       "source": "Booking"
