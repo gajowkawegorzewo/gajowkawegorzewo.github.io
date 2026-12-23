@@ -78,20 +78,23 @@
 span.flatpickr-weekday{color:var(--muted)}
 @media(max-width:620px){.row2{grid-template-columns:1fr}.rcard{padding:28px 20px}.free-item{grid-template-columns:1fr auto}.free-item .nights{grid-column:1/-1}}
 </style>
+<script defer src="/assets/gj-analytics.js"></script>
+<link rel="icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/v2/assets/wspolne.css">
 </head>
 <body class="sub">
-<div class="banner">Wersja PODGLĄDOWA (v2) do oceny stylu</div>
 
 <nav id="nav">
-  <a href="/v2/" class="logo">Gajówka</a>
-  <button class="navtoggle" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+  <a href="/v2/" class="logo">Gajówka<small>podgląd</small></a>
+  <button class="navtoggle" type="button" aria-controls="navlinks">Menu</button>
   <div class="links" id="navlinks">
-    <a href="/v2/obiekty.html">Obiekty</a>
+    <a href="/v2/obiekty.html">Domy i ceny</a>
+    <a href="/v2/#przyjecia">Przyjęcia</a>
     <a href="/v2/atrakcje.html">Atrakcje</a>
-    <a href="/v2/las-grzybobranie.html">Las &amp; grzyby</a>
-    <a href="/v2/#dojazd">Dojazd</a>
     <a href="/v2/o-nas.html">O nas</a>
-    <a href="/v2/rezerwacja.html" class="btn btn-ghost">Rezerwuj</a>
+    <a href="/v2/#dojazd">Dojazd</a>
+    <a href="/v2/#kontakt">Kontakt</a>
+    <a href="/v2/rezerwacja.html" class="btn btn-ghost">Wolne terminy</a>
   </div>
 </nav>
 
@@ -112,7 +115,7 @@ span.flatpickr-weekday{color:var(--muted)}
 
       <div class="fld">
         <label for="fapt">Obiekt</label>
-        <select id="fapt" onchange="refreshDatepickers()">
+        <select id="fapt" onchange="zmianaObiektu()">
           <option value="Gajówka">Gajówka — cały dom na wyłączność (do 12 osób)</option>
           <option value="Wilcza Polana">Wilcza Polana — apartament w stodole (6+2)</option>
           <option value="Sen Gajowego">Sen Gajowego — apartament w stodole (6+2)</option>
@@ -120,9 +123,10 @@ span.flatpickr-weekday{color:var(--muted)}
         </select>
         <div class="extras" id="extra-apts" style="margin-top:12px">
           <span style="font-size:12.5px;color:var(--muted);width:100%">Większa grupa? Dorzuć kolejny obiekt:</span>
-          <label><input type="checkbox" value="Wilcza Polana" onchange="refreshDatepickers()"> Wilcza Polana</label>
-          <label><input type="checkbox" value="Sen Gajowego" onchange="refreshDatepickers()"> Sen Gajowego</label>
-          <label><input type="checkbox" value="Leśne pogaduchy" onchange="refreshDatepickers()"> Leśne pogaduchy</label>
+          <label><input type="checkbox" value="Gajówka" onchange="osoby();refreshDatepickers()"> Gajówka</label>
+          <label><input type="checkbox" value="Wilcza Polana" onchange="osoby();refreshDatepickers()"> Wilcza Polana</label>
+          <label><input type="checkbox" value="Sen Gajowego" onchange="osoby();refreshDatepickers()"> Sen Gajowego</label>
+          <label><input type="checkbox" value="Leśne pogaduchy" onchange="osoby();refreshDatepickers()"> Leśne pogaduchy</label>
         </div>
       </div>
 
@@ -141,10 +145,7 @@ span.flatpickr-weekday{color:var(--muted)}
       <div class="row2">
         <div class="fld"><label for="femail">E-mail</label><input type="email" id="femail" placeholder="ty@email.pl"></div>
         <div class="fld"><label for="fguests">Liczba osób</label>
-          <select id="fguests">
-            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
-            <option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option>
-          </select>
+          <select id="fguests"></select>
         </div>
       </div>
 
@@ -175,7 +176,7 @@ span.flatpickr-weekday{color:var(--muted)}
 
 <footer>
   <div class="logo">Gajówka i Apartamenty</div>
-  <div class="fnav"><a href="/v2/">Start</a><a href="/v2/obiekty.html">Obiekty</a><a href="/v2/atrakcje.html">Atrakcje</a><a href="/v2/las-grzybobranie.html">Las &amp; grzyby</a><a href="/v2/o-nas.html">O nas</a></div>
+  <div class="fnav"><a href="/v2/">Start</a><a href="/v2/obiekty.html">Domy i ceny</a><a href="/v2/atrakcje.html">Atrakcje</a><a href="/v2/las-grzybobranie.html">Las i grzyby</a><a href="/v2/o-nas.html">O nas</a><a href="/v2/#kontakt">Kontakt</a><a href="/polityka-prywatnosci.html">Prywatność</a></div>
   <p>Leśniczówka z XIX wieku · Leśniewo k. Węgorzewa · Mazury</p>
   <p style="margin-top:6px">PODGLĄD v2 · <a href="/">← obecna strona</a></p>
 </footer>
@@ -237,7 +238,20 @@ function renderFreeList(){
   });
   box.innerHTML=html+'</ul>';box.style.display='block';
 }
-function pickApt(name){var sel=document.getElementById('fapt');if(sel){sel.value=name;}refreshDatepickers();}
+// limity i dopłaty jak na stronie głównej: Gajówka 12, apartamenty 6 + 2 za dopłatą 100 zł od osoby
+var LIMITY={'Gajówka':[12,12],'Wilcza Polana':[6,8],'Sen Gajowego':[6,8],'Leśne pogaduchy':[6,8]};
+function osoby(){
+  var std=0,max=0;[document.getElementById('fapt').value].concat(getCurrentExtras()).forEach(function(a){std+=LIMITY[a][0];max+=LIMITY[a][1];});
+  var s=document.getElementById('fguests'),bylo=parseInt(s.value,10)||2;s.innerHTML='';
+  for(var i=1;i<=max;i++){var o=document.createElement('option');o.value=i;o.textContent=i+(i===1?' osoba':((i%10>1&&i%10<5&&(i<12||i>14))?' osoby':' osób'))+(i>std?' (+'+(i-std)*100+' zł)':'');s.appendChild(o);}
+  s.value=Math.min(bylo,max);
+}
+function zmianaObiektu(){
+  var g=document.getElementById('fapt').value;
+  document.querySelectorAll('#extra-apts input').forEach(function(c){var ten=c.value===g;if(ten)c.checked=false;c.parentNode.style.display=ten?'none':'';});
+  osoby();refreshDatepickers();
+}
+function pickApt(name){var sel=document.getElementById('fapt');if(sel){sel.value=name;}zmianaObiektu();}
 function pickFreeTerm(el){
   var apt=el.getAttribute('data-apt'),from=el.getAttribute('data-from'),to=el.getAttribute('data-to'),isOpen=el.getAttribute('data-open')==='1';
   pickApt(apt);
@@ -284,12 +298,16 @@ function dosubmit(){
   var payload={access_key:'704579ff-c17a-4f9f-8ee8-bd9512de7b9d',subject:'Nowa rezerwacja: '+apt+' ('+cin+' - '+cout+')',from_name:'Formularz Gajówka (v2)',replyto:em,
     'Imię i nazwisko':nm,Telefon:ph||'nie podano',Email:em,Obiekt:apt,Przyjazd:cin,Wyjazd:cout,'Liczba osób':guests,Dodatki:addons.length?addons.join('; '):'brak',Uwagi:notes||'brak'};
   fetch('https://api.web3forms.com/submit',{method:'POST',body:JSON.stringify(payload),headers:{'Content-Type':'application/json',Accept:'application/json'}})
-    .then(function(r){if(r.ok){document.getElementById('sname').innerText='Dziękujemy, '+nm+'!';document.getElementById('sbox').style.display='block';document.getElementById('fbox').style.display='none';window.scrollTo({top:0,behavior:'smooth'});}else{alert('Wystąpił błąd. Spróbuj ponownie lub zadzwoń pod 574 753 831.');}})
+    .then(function(r){if(r.ok){if(typeof gtag==='function')gtag('event','generate_lead',{form:'rezerwacja-v2',lang:'pl'});document.getElementById('sname').innerText='Dziękujemy, '+nm+'!';document.getElementById('sbox').style.display='block';document.getElementById('fbox').style.display='none';window.scrollTo({top:0,behavior:'smooth'});}else{alert('Wystąpił błąd. Spróbuj ponownie lub zadzwoń pod 574 753 831.');}})
     .catch(function(){alert('Brak połączenia. Zadzwoń pod 574 753 831.');});
 }
-document.addEventListener('DOMContentLoaded',function(){loadAvailability().then(initDatepickers);});
-document.querySelectorAll('#navlinks a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navlinks').classList.remove('open');});});
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.05,rootMargin:'0px 0px -5% 0px'});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+document.addEventListener('DOMContentLoaded',function(){
+  var z={'gajowka':'Gajówka','wilcza-polana':'Wilcza Polana','sen-gajowego':'Sen Gajowego','lesne-pogaduchy':'Leśne pogaduchy'}[new URLSearchParams(location.search).get('obiekt')];
+  if(z)document.getElementById('fapt').value=z;
+  loadAvailability().then(function(){zmianaObiektu();});
+});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:0,rootMargin:'0px 0px 35% 0px'});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
 </script>
+<script src="/v2/assets/wspolne.js"></script>
 </body>
 </html>

@@ -11,22 +11,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/v2.css">
-<style>.subhero::before{background:linear-gradient(rgba(20,32,25,.42),rgba(20,32,25,.62)),url('../img/lesne_03.jpg') center/cover no-repeat;z-index:-1}</style>
+<style>.subhero::before{background:linear-gradient(rgba(20,32,25,.42),rgba(20,32,25,.62)),url('/img/atrakcje/grzyby.jpg') 50% 40%/cover no-repeat;z-index:-1}</style>
+<script defer src="/assets/gj-analytics.js"></script>
+<link rel="icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/v2/assets/wspolne.css">
 </head>
 <body class="sub">
-<div class="banner">Wersja PODGLĄDOWA (v2) do oceny stylu</div>
 
 <nav id="nav">
-  <a href="/v2/" class="logo">Gajówka</a>
-  <button class="navtoggle" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+  <a href="/v2/" class="logo">Gajówka<small>podgląd</small></a>
+  <button class="navtoggle" type="button" aria-controls="navlinks">Menu</button>
   <div class="links" id="navlinks">
-    <a href="/v2/obiekty.html">Obiekty</a>
+    <a href="/v2/obiekty.html">Domy i ceny</a>
+    <a href="/v2/#przyjecia">Przyjęcia</a>
     <a href="/v2/atrakcje.html">Atrakcje</a>
-    <a href="/v2/las-grzybobranie.html">Las &amp; grzyby</a>
-    <a href="/v2/#dojazd">Dojazd</a>
     <a href="/v2/o-nas.html">O nas</a>
+    <a href="/v2/#dojazd">Dojazd</a>
     <a href="/v2/#kontakt">Kontakt</a>
-    <a href="/v2/rezerwacja.html" class="btn btn-ghost">Rezerwuj</a>
+    <a href="/v2/rezerwacja.html" class="btn btn-ghost">Wolne terminy</a>
   </div>
 </nav>
 
@@ -79,16 +81,15 @@
 
 <footer>
   <div class="logo">Gajówka i Apartamenty</div>
-  <div class="fnav">
-    <a href="/v2/">Start</a><a href="/v2/#obiekty">Obiekty</a><a href="/v2/atrakcje.html">Atrakcje</a><a href="/v2/las-grzybobranie.html">Las &amp; grzyby</a><a href="/v2/#kontakt">Kontakt</a>
-  </div>
+  <div class="fnav"><a href="/v2/">Start</a><a href="/v2/obiekty.html">Domy i ceny</a><a href="/v2/atrakcje.html">Atrakcje</a><a href="/v2/las-grzybobranie.html">Las i grzyby</a><a href="/v2/o-nas.html">O nas</a><a href="/v2/#kontakt">Kontakt</a><a href="/polityka-prywatnosci.html">Prywatność</a></div>
   <p>Leśniczówka z XIX wieku · Leśniewo k. Węgorzewa · Mazury</p>
+  <p style="margin-top:6px">Zdjęcie borowika: Adam Maś, CC BY-SA 3.0, <a href="https://commons.wikimedia.org/">Wikimedia Commons</a></p>
   <p style="margin-top:6px">PODGLĄD v2 · <a href="/">← obecna strona</a></p>
 </footer>
 
 <script>
-document.querySelectorAll('#navlinks a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navlinks').classList.remove('open');});});
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -7% 0px'});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px 35% 0px'});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
 </script>
+<script src="/v2/assets/wspolne.js"></script>
 </body>
 </html>

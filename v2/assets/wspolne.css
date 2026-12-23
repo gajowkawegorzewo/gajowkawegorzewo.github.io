@@ -1,0 +1,41 @@
+/* Gajówka v2: czytelność, menu, pasek na telefon. Wczytywany na wszystkich podstronach po ich stylach. */
+:root{--muted:#58655e;--gold-tx:#8a5a14}
+body,.lead,.intro p,.band p,.subhero p{font-weight:400}
+.eyebrow,.card .cb .tag,.okrow .ok-d,.attile .dist,.rcard .step{color:var(--gold-tx)}
+.intro .sig{color:var(--gold-tx)}
+.atuty .eyebrow,.kontakt .eyebrow,.band .eyebrow,.subhero .eyebrow,.dojazd .eyebrow{color:#f0c98a}
+.btn{letter-spacing:.6px;font-size:14px}
+.btn-gold{color:#1d2a1f}
+.kontakt .btn-outline{color:#fff;border-color:rgba(255,255,255,.65)}
+.kontakt .btn-outline:hover{background:#fff;color:var(--green)}
+.card .cb .tag,.attile .dist,.eyebrow{font-size:13px;letter-spacing:1.6px}
+.card .cb p,.attile p,.okrow .ok-s{font-size:16px}
+.feat span{font-size:14px;color:rgba(255,255,255,.8)}
+footer,footer .fnav a{font-size:14px}
+footer .fnav a{letter-spacing:.3px;text-transform:none;padding:7px 2px}
+a:focus-visible,button:focus-visible{outline:3px solid #e5ad60;outline-offset:3px}
+/* treść pojawia się zanim do niej dojedziesz, więc szybkie przewijanie nie pokazuje pustych miejsc */
+.reveal,.js .reveal{transform:translateY(14px);transition-duration:.45s}
+.stagger.in>*,.js .stagger.in>*{animation-duration:.45s;animation-delay:0s!important}
+nav .logo small{font:600 11px/1 var(--sans);letter-spacing:.4px;background:var(--gold);color:#1d2a1f;border-radius:99px;padding:4px 9px;margin-left:10px;vertical-align:4px}
+.navtoggle{width:48px;height:48px;margin:-8px -10px -8px 0;font-size:0!important;position:relative}
+.navtoggle::before,.navtoggle::after{content:'';position:absolute;left:12px;right:12px;height:2px;background:currentColor;transition:transform .25s,top .25s}
+.navtoggle::before{top:18px;box-shadow:0 6px 0 currentColor}.navtoggle::after{top:30px}
+.navtoggle[aria-expanded=true]{color:#fff!important}
+.navtoggle[aria-expanded=true]::before{top:23px;transform:rotate(45deg);box-shadow:none}.navtoggle[aria-expanded=true]::after{top:23px;transform:rotate(-45deg)}
+.trasa{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:8px;font-weight:600;font-size:15px;color:var(--gold-tx);text-decoration:underline;text-underline-offset:4px}
+/* pasek na dole telefonu: trzy rzeczy, po które się tu wchodzi */
+.pasek{display:none}
+@media(max-width:900px){
+  .navtoggle{display:block;z-index:95}
+  nav,nav.solid,body.sub nav{backdrop-filter:none;-webkit-backdrop-filter:none;padding:12px 20px}
+  nav .links{position:fixed;top:0;right:0;left:0;width:auto;max-width:none;height:100vh;height:100dvh;flex-direction:column;justify-content:center;gap:10px;padding:40px;background:var(--green);transform:none;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
+  nav .links.open{visibility:visible;opacity:1}
+  nav .links a,body.sub nav .links a{color:#fff!important;font-size:20px;letter-spacing:.3px;text-transform:none;padding:9px 20px}
+  nav .links .btn{margin-top:12px;background:var(--gold);border-color:var(--gold);color:#1d2a1f!important;padding:14px 30px}
+  body{padding-bottom:64px}
+  .subhero h1{font-size:34px}
+  .pasek{position:fixed;left:0;right:0;bottom:0;z-index:55;display:grid;grid-template-columns:1fr 1fr 1.35fr;background:var(--green);box-shadow:0 -6px 24px rgba(0,0,0,.2)}
+  .pasek a{display:flex;align-items:center;justify-content:center;height:64px;color:#fff;font-weight:600;font-size:15px;border-right:1px solid rgba(255,255,255,.16)}
+  .pasek a:last-child{background:var(--gold);color:#1d2a1f;border:0}
+}
