@@ -196,6 +196,11 @@ footer a{color:var(--gold-lt)}
 .djpanel .btn{display:block;text-align:center;font-size:16px;padding:18px 24px}
 .djlas{margin:24px 0 30px;padding:18px 20px;border:1px solid rgba(255,255,255,.24);border-radius:8px;font-size:15.5px;line-height:1.65}
 .djlas b{color:#f0c98a}
+.djpanel .djh{margin:34px 0 10px}
+.djkroki{list-style:none;counter-reset:k;margin:0 0 18px;padding:0}
+.djkroki li{counter-increment:k;position:relative;padding:7px 0 7px 44px;font-size:16.5px;line-height:1.5}
+.djkroki li:before{content:counter(k);position:absolute;left:0;top:5px;width:30px;height:30px;border-radius:50%;background:#fff;color:#1d3227;font-weight:700;font-size:15px;line-height:30px;text-align:center}
+.djmapka{display:block;width:100%;height:auto;border-radius:8px}
 .djpanel h3{color:#fff;font-size:26px;margin-bottom:6px}
 .djform{display:flex;gap:8px;margin:12px 0 10px}
 .djform input{flex:1;min-width:0;height:50px;border:0;border-radius:8px;padding:0 16px;font:400 16px var(--sans);color:#1d2a1f;background:#fff}
@@ -245,7 +250,7 @@ footer a{color:var(--gold-lt)}
     <div class="brand"><h1 class="wm">Gajówka<em>i Apartamenty</em></h1></div>
   </div>
   <div class="herofoot">
-    <p>Ceglany dom albo jeden z trzech apartamentów w mazurskim lesie, 20 minut autem z Węgorzewa.</p>
+    <p>Ceglany dom albo jeden z trzech apartamentów w mazurskim lesie, pół godziny autem z Węgorzewa.</p>
     <div class="kcta"><a href="/v2/rezerwacja.html" class="btn btn-gold">Wolne terminy</a><a href="/v2/obiekty.html" class="btn btn-ghost">Domy i ceny</a></div>
   </div>
 </section>
@@ -348,8 +353,16 @@ footer a{color:var(--gold-lt)}
     <span class="eyebrow">Dojazd</span>
     <h2>Jak do nas trafić</h2>
     <p class="djadr">Kamień 1, 11-600 Węgorzewo<br>Kod plus: 5HWW+XM Kamień</p>
-    <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gaj%C3%B3wka%2C%20Kamie%C5%84%201&amp;destination_place_id=ChIJ3ed-ZeUt4kYRFw31BAA1afA&amp;travelmode=driving" target="_blank" rel="noopener">Nawiguj do Gajówki</a>
-    <p class="djlas"><b>Ostatni odcinek prowadzi przez las.</b> Latem przejedzie każde auto. Wczesną wiosną, jesienią i zimą bywa błoto, a droga nie jest odśnieżana. Nie wiesz, którędy jechać? Pan Janusz pokieruje przez telefon: <a href="tel:+48608502327" style="color:#f0c98a;font-weight:600;white-space:nowrap">608 502 327</a></p>
+    <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=54.17581%2C21.59461&amp;travelmode=driving" target="_blank" rel="noopener">Nawiguj do skrętu w las</a>
+    <h3 class="djh">Ostatnie 3 km</h3>
+    <ol class="djkroki">
+      <li>Skręć w las przy czerwonym napisie <b>„Sołtys”</b></li>
+      <li>Po ok. 600 m <b>w lewo</b></li>
+      <li>Po ok. 1,5 km <b>znów w lewo</b></li>
+      <li>Po ok. 600 m <b>w prawo</b> i jesteś na miejscu</li>
+    </ol>
+    <img class="djmapka" src="/img/dojazd-las.svg" width="900" height="796" loading="lazy" alt="Mapka: od skrętu w las za Surwilami do Gajówki, około 3 km">
+    <p class="djlas"><b>Nie jedź przez Leśniewo.</b> Nawigacja często skraca tamtędy, ale po deszczu ta droga bywa nieprzejezdna. Droga przez las od Surwil latem jest dobra dla każdego auta. Wczesną wiosną, jesienią i zimą bywa błoto, a śniegu nikt nie odgarnia. Nie wiesz, którędy jechać? Zadzwoń do Pana Janusza: <a href="tel:+48608502327" style="color:#f0c98a;font-weight:600;white-space:nowrap">608 502 327</a></p>
     <h3>Ile się jedzie?</h3>
     <div class="djform"><input id="djfrom" type="text" autocomplete="off" aria-label="Skąd jedziesz?" placeholder="Skąd jedziesz?"><button id="djgo" type="button">Pokaż trasę</button></div>
     <div class="djresult" id="djresult" role="status"></div>
@@ -359,7 +372,7 @@ footer a{color:var(--gold-lt)}
       <li><button type="button" data-c="53.7784,20.4801"><span class="c">Olsztyn</span><span class="km">ok. 1 h 50 min</span></button></li>
       <li><button type="button" data-c="54.0388,21.7672"><span class="c">Giżycko</span><span class="km">ok. 45 min</span></button></li>
       <li><button type="button" data-c="54.0758,21.3753"><span class="c">Kętrzyn</span><span class="km">ok. 30 min</span></button></li>
-      <li><button type="button" data-c="54.2155,21.7415"><span class="c">Węgorzewo</span><span class="km">ok. 20 min</span></button></li>
+      <li><button type="button" data-c="54.2155,21.7415"><span class="c">Węgorzewo</span><span class="km">ok. 30 min</span></button></li>
     </ul>
   </div>
   <div id="djmap"></div>
@@ -386,7 +399,7 @@ footer a{color:var(--gold-lt)}
       <div class="kcard"><h3>Pan Janusz</h3><div class="role">Właściciel obiektu — na miejscu</div><a href="tel:+48608502327" class="tel">608 502 327</a><a href="https://wa.me/48608502327" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp</a></div>
     </div>
     <div class="kmeta reveal"><a href="mailto:luuretwitch@gmail.com">luuretwitch@gmail.com</a><br>Leśniewo k. Węgorzewa · Mazury · (Kamień 1, 11-600 Węgorzewo)</div>
-    <div class="kcta reveal"><a href="/v2/rezerwacja.html" class="btn btn-gold">Sprawdź wolne terminy</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Gaj%C3%B3wka%2C%20Kamie%C5%84%201&amp;destination_place_id=ChIJ3ed-ZeUt4kYRFw31BAA1afA&amp;travelmode=driving" target="_blank" rel="noopener" class="btn btn-outline">Nawiguj</a><a href="https://www.google.com/maps?cid=17323435715856764183" target="_blank" rel="noopener" class="btn btn-outline">⭐ Oceń nas w Google</a></div>
+    <div class="kcta reveal"><a href="/v2/rezerwacja.html" class="btn btn-gold">Sprawdź wolne terminy</a><a href="#dojazd" class="btn btn-outline">Jak dojechać</a><a href="https://www.google.com/maps?cid=17323435715856764183" target="_blank" rel="noopener" class="btn btn-outline">⭐ Oceń nas w Google</a></div>
   </div>
 </section>
 
@@ -423,30 +436,32 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 <script>
 (function(){
   if(typeof L==='undefined')return;
-  var GAJ=[54.1975,21.5968];
+  var GAJ=[54.1975,21.5968],SKRET=[54.17581,21.59461]; // do skrętu w las za Surwilami; Google nie zna drogi od tej strony i skraca przez Leśniewo
+  var LAS=[[54.17581,21.59461],[54.17588,21.59465],[54.17625,21.59489],[54.17674,21.59531],[54.17876,21.59751],[54.18063,21.59951],[54.18084,21.59948],[54.18117,21.59932],[54.18335,21.59795],[54.18581,21.59639],[54.18589,21.59639],[54.18597,21.59643],[54.18952,21.60023],[54.19251,21.60336],[54.19323,21.60138],[54.19401,21.59925],[54.19555,21.59507],[54.19696,21.59655],[54.19742,21.59707],[54.19747,21.59674]];
   var map=L.map('djmap',{scrollWheelZoom:false}).setView([53.6,21.1],7);
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'&copy; Esri, HERE, Garmin, &copy; OpenStreetMap'}).addTo(map);
   L.marker(GAJ,{icon:L.divIcon({className:'',html:'<div style="width:20px;height:20px;border-radius:50%;background:#b23f22;border:3px solid #fff;box-shadow:0 0 0 5px rgba(178,63,34,.3)"></div>',iconSize:[20,20],iconAnchor:[10,10]})}).addTo(map).bindPopup('<b>Gajówka i Apartamenty</b><br>Leśniewo k. Węgorzewa');
   var startIcon=L.divIcon({className:'',html:'<div style="width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #1d3227"></div>',iconSize:[14,14],iconAnchor:[7,7]});
+  L.polyline(LAS,{color:'#b23f22',weight:5,opacity:.9}).addTo(map);
   var routeLayer=null,lineLayer=null,startMarker=null,res=document.getElementById('djresult');
   function st(t){res.innerHTML=t;}
   function esc(t){var d=document.createElement('i');d.textContent=t;return d.innerHTML;}
   function fetchT(u,ms,init){var c=new AbortController();var id=setTimeout(function(){c.abort();},ms||12000);init=init||{};init.signal=c.signal;return fetch(u,init).then(function(r){clearTimeout(id);return r;});}
   function clearRoute(){if(routeLayer){map.removeLayer(routeLayer);routeLayer=null;}if(lineLayer){map.removeLayer(lineLayer);lineLayer=null;}}
-  function gmaps(start){return 'https://www.google.com/maps/dir/?api=1&origin='+start[0]+','+start[1]+'&destination='+encodeURIComponent('Gajówka, Kamień 1')+'&destination_place_id=ChIJ3ed-ZeUt4kYRFw31BAA1afA&travelmode=driving';}
+  function gmaps(start){return 'https://www.google.com/maps/dir/?api=1&origin='+start[0]+','+start[1]+'&destination='+SKRET[0]+','+SKRET[1]+'&travelmode=driving';}
   async function drawRoute(start,label){st('Liczę trasę…');
     if(startMarker)map.removeLayer(startMarker);startMarker=L.marker(start,{icon:startIcon}).addTo(map);clearRoute();
     try{
-      var u='https://router.project-osrm.org/route/v1/driving/'+start[1]+','+start[0]+';'+GAJ[1]+','+GAJ[0]+'?overview=full&geometries=geojson';
+      var u='https://router.project-osrm.org/route/v1/driving/'+start[1]+','+start[0]+';'+SKRET[1]+','+SKRET[0]+';'+GAJ[1]+','+GAJ[0]+'?overview=full&geometries=geojson';
       var r=await fetchT(u,12000),d=await r.json(),rt=d.routes[0];
       routeLayer=L.geoJSON(rt.geometry,{style:{color:'#b23f22',weight:6,opacity:.95}}).addTo(map);
       map.fitBounds(routeLayer.getBounds(),{padding:[60,60]});
       var km=Math.round(rt.distance/1000);
-      st('<b>'+esc(label||'Stąd')+'</b>: '+km+' km. <a href="'+gmaps(start)+'" target="_blank" rel="noopener">Otwórz trasę w Google Maps</a>');
+      st('<b>'+esc(label||'Stąd')+'</b>: '+km+' km. <a href="'+gmaps(start)+'" target="_blank" rel="noopener">Otwórz trasę do skrętu w las</a>');
     }catch(e){
       lineLayer=L.polyline([start,GAJ],{color:'#b23f22',weight:3,opacity:.8,dashArray:'8 8'}).addTo(map);
       map.fitBounds(lineLayer.getBounds(),{padding:[60,60]});
-      st('<a href="'+gmaps(start)+'" target="_blank" rel="noopener">Otwórz trasę w Google Maps</a>');
+      st('<a href="'+gmaps(start)+'" target="_blank" rel="noopener">Otwórz trasę do skrętu w las</a>');
     }
   }
   async function geocode(q){var r=await fetchT('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=pl&q='+encodeURIComponent(q),12000,{headers:{'Accept-Language':'pl'}}),d=await r.json();if(!d.length)throw 0;return{coords:[parseFloat(d[0].lat),parseFloat(d[0].lon)],name:(d[0].display_name||q).split(',')[0]};}
