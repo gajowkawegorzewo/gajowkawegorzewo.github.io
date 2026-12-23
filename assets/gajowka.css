@@ -543,3 +543,9 @@ footer{font-size:14px!important;}
  .nl.open~.hbg span:nth-child(1){transform:translateY(7px) rotate(45deg);}.nl.open~.hbg span:nth-child(2){opacity:0;}.nl.open~.hbg span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
  .nl.open~.langsw{visibility:hidden;}
 }
+/* pas trzech zdjec pod pierwszym ekranem */
+section.chwile{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:8px;background:var(--white);}
+.chwile figure{position:relative;overflow:hidden;margin:0;border-radius:6px;}
+.chwile img{width:100%;height:clamp(300px,34vw,520px);object-fit:cover;object-position:center 62%;display:block;cursor:pointer;}
+.chwile figcaption{position:absolute;left:0;right:0;bottom:0;padding:54px 20px 16px;color:#fff;font-size:18px;font-weight:700;background:linear-gradient(0deg,rgba(17,28,20,.78),rgba(17,28,20,0));pointer-events:none;}
+@media(max-width:768px){section.chwile{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:14px 16px;-webkit-overflow-scrolling:touch;}.chwile figure{flex:0 0 78%;scroll-snap-align:center;}.chwile img{height:300px;}.chwile figcaption{font-size:16px;padding:44px 14px 12px;}}
