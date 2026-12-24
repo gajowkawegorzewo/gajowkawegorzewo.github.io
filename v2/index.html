@@ -212,7 +212,7 @@ footer a{color:var(--gold-lt)}
 .djlist button:hover,.djlist button[aria-pressed=true]{color:#f0c98a}
 .djlist .km{color:rgba(255,255,255,.8);font-size:15px;white-space:nowrap}
 #djmap{min-height:420px;z-index:1}
-@media(max-width:900px){.dojazd{grid-template-columns:1fr}.djpanel{padding:64px 24px 34px;max-width:none}#djmap{min-height:340px}}
+@media(max-width:900px){.dojazd{grid-template-columns:minmax(0,1fr)}.djpanel{padding:64px 24px 34px;max-width:none}#djmap{min-height:340px}}
 /* karty i przyjęcia */
 .card{display:block;color:inherit}.cena{margin-top:12px;font-weight:600;font-size:17px;color:var(--green)}
 .cream{background:var(--cream)}
@@ -225,7 +225,7 @@ footer a{color:var(--gold-lt)}
 @media(max-width:900px){.przg{grid-template-columns:1fr;gap:52px}.talerz{left:auto;right:12px;width:118px;height:118px}.talerz b{font-size:50px;line-height:36px}}
 </style>
 <link rel="icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/v2/assets/wspolne.css?v=3">
+<link rel="stylesheet" href="/v2/assets/wspolne.css?v=6">
 </head>
 <body class="nojs">
 
@@ -246,12 +246,12 @@ footer a{color:var(--gold-lt)}
 
 <section class="seq" id="top">
   <div class="pin">
-    <picture><source media="(max-width:760px)" srcset="/img/hero-dom-m.webp"><img src="/img/hero-dom.webp" alt="Ceglana leśniczówka z XIX wieku pod tęczą, w lesie koło Węgorzewa" fetchpriority="high"></picture>
+    <picture><img src="/img/dom-rower-1200.webp" srcset="/img/dom-rower-800.webp 800w, /img/dom-rower-1200.webp 1200w, /img/dom-rower-1800.webp 1800w" sizes="(max-width:900px) 100vw, 60vw" width="1200" height="1600" alt="Ceglana leśniczówka w słońcu, przed drzwiami żółty rower i dwa koty" fetchpriority="high"></picture>
     <div class="shade"></div>
     <div class="brand"><h1 class="wm">Gajówka<em>i Apartamenty</em></h1></div>
   </div>
   <div class="herofoot">
-    <div class="hfl"><p>Ceglana leśniczówka i trzy apartamenty w środku lasu. Do jeziora Mamry masz 5 minut autem.</p>
+    <div class="hfl"><p>Ceglana leśniczówka i trzy apartamenty w mazurskim lesie. Do jeziora Mamry masz 5 minut autem.</p>
     <a class="oceny" href="#opinie" aria-label="Oceny gości: 9,8 na 10 na Booking, 4,9 na 5 w Google, 4,86 na 5 na Airbnb"><span><b>9,8</b>/10 Booking</span><span><b>4,9</b>/5 Google</span><span><b>4,86</b>/5 Airbnb</span></a></div>
     <div class="kcta"><a href="/v2/rezerwacja.html" class="btn btn-gold">Wolne terminy</a><a href="/v2/obiekty.html" class="btn btn-ghost">Domy i ceny</a></div>
   </div>

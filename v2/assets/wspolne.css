@@ -47,6 +47,30 @@ nav .logo small{font:600 11px/1 var(--sans);letter-spacing:.4px;background:var(-
 .hfl{max-width:620px;text-align:left}.herofoot .hfl p{max-width:none}
 .oceny{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:8px;color:rgba(255,255,255,.86);font-size:15px}
 .oceny b{font:600 24px/1 var(--serif);color:#f0c98a;font-feature-settings:'lnum';margin-right:1px}
+/* pierwszy ekran: czyste zdjęcie domu, tekst obok (komputer) albo pod spodem (telefon) */
+.seq{background:var(--green)}
+.seq .pin{display:contents}.seq .shade{display:none}
+.seq picture{position:relative;overflow:hidden;display:block}
+.seq .brand .wm{text-shadow:none}
+@media(min-width:901px){
+  .seq{display:grid;grid-template-columns:minmax(410px,5fr) 7fr;grid-template-rows:1fr auto;height:100vh;height:100svh;min-height:620px;max-height:1080px;padding-top:84px}
+  .seq picture{grid-column:2;grid-row:1/3}
+  .seq .pin img{object-position:60% 74%}
+  .seq .brand{grid-column:1;grid-row:1;align-self:end;margin:0;padding:0 30px 0 clamp(30px,5vw,96px)}
+  .seq .brand .wm{font-size:clamp(66px,6.6vw,112px)}
+  .seq .herofoot{grid-column:1;grid-row:2;display:block;text-align:left;padding:26px 40px clamp(60px,13vh,130px) clamp(30px,5vw,96px)}
+  .seq .herofoot p{font-size:19px;line-height:1.6;max-width:25em}
+  .seq .oceny{margin:20px 0 32px}.seq .oceny b{font-size:29px}
+  .seq .kcta{justify-content:flex-start}
+}
+@media(max-width:900px){
+  .seq{min-height:540px}
+  .seq picture{flex:1;min-height:0}
+  .seq picture::after{content:'';position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(rgba(14,24,18,.7),transparent)}
+  .seq .pin img{object-position:62% 78%}
+  .seq .brand{margin:0;padding:16px 20px 0}.seq .brand .wm{font-size:clamp(34px,11.6vw,46px);white-space:nowrap}.seq .brand .wm em{display:inline;margin-left:10px;font-size:.62em}
+  .seq .herofoot{padding:8px 20px 18px;gap:12px}
+}
 /* dlaczego tutaj: mozaika zdjęć */
 .mozaika{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:270px;gap:14px}
 .kaf{position:relative;overflow:hidden;border-radius:6px;background:var(--green);color:#fff;display:block}
