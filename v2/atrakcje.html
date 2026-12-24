@@ -5,38 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Okolica i atrakcje — Gajówka na Mazurach (PODGLĄD v2)</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Co zobaczyć z Gajówki: bunkry Mamerki ok. 4 km, Wilczy Szaniec, Sztynort, Kanał Mazurski ze śluzą i parkiem linowym, jezioro Mamry, kajaki i plaże.">
+<meta name="description" content="Atrakcje koło Gajówki: osobno dla dzieci i dla dorosłych. Bunkry Mamerki, drezyna, Mazurolandia, kajaki, śluza z parkiem linowym, Sztynort i Wilczy Szaniec.">
 <script>document.documentElement.className='js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/v2.css">
 <style>
-.subhero::before{background:linear-gradient(rgba(20,32,25,.42),rgba(20,32,25,.6)),url('/img/atrakcje/mamry.jpg') center/cover no-repeat;z-index:-1}
-.attile{padding:0;overflow:hidden;display:flex;flex-direction:column}
-.atph{aspect-ratio:16/10;overflow:hidden;background:var(--green)}
-.atph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.22,1,.36,1)}
-.attile:hover .atph img{transform:scale(1.06)}
-.atbody{padding:20px 22px 24px}
-.atbody .dist{margin-bottom:8px}
-.atbody h3{margin:0 0 6px}
-.atcredit{max-width:1160px;margin:34px auto 0;padding:0 28px;font-size:13px;color:var(--muted);line-height:1.7}
+.subhero::before{background:linear-gradient(rgba(20,32,25,.42),rgba(20,32,25,.6)),url('/img/atrakcje/mamry.webp') center/cover no-repeat;z-index:-1}
+.atcredit{max-width:1160px;margin:0 auto 44px;padding:0 28px;font-size:13px;color:var(--muted);line-height:1.7}
 .atcredit a{color:var(--muted);text-decoration:underline}
 </style>
 <script defer src="/assets/gj-analytics.js"></script>
 <link rel="icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/v2/assets/wspolne.css">
+<link rel="stylesheet" href="/v2/assets/wspolne.css?v=3">
 </head>
 <body class="sub">
 
 <nav id="nav">
-  <a href="/v2/" class="logo">Gajówka<small>podgląd</small></a>
+  <a href="/v2/" class="logo">Gajówka</a>
   <button class="navtoggle" type="button" aria-controls="navlinks">Menu</button>
   <div class="links" id="navlinks">
     <a href="/v2/obiekty.html">Domy i ceny</a>
-    <a href="/v2/#przyjecia">Przyjęcia</a>
     <a href="/v2/atrakcje.html">Atrakcje</a>
+    <a href="/v2/#przyjecia">Przyjęcia</a>
     <a href="/v2/o-nas.html">O nas</a>
+    <a href="/v2/pytania.html">Pytania</a>
     <a href="/v2/#dojazd">Dojazd</a>
     <a href="/v2/#kontakt">Kontakt</a>
     <a href="/v2/rezerwacja.html" class="btn btn-ghost">Wolne terminy</a>
@@ -46,39 +40,122 @@
 <header class="subhero">
   <div>
     <span class="eyebrow">Okolica</span>
-    <h1>Co masz w zasięgu</h1>
-    <p>Z Gajówki blisko i do ciszy lasu, i do mazurskich ikon. Wszystko po drodze.</p>
+    <h1>Co tu robić</h1>
+    <p>Wybierz, z kim przyjeżdżasz. Czasy liczymy od progu Gajówki.</p>
   </div>
 </header>
 
-<section>
+<section class="atr" id="wybor">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Tuż obok</span>
-      <h2>Atrakcje wokół leśniczówki</h2>
-      <p class="lead">Od bunkrów w sąsiednim lesie po wielkie jeziora — bez długich dojazdów. Trasy autem startują od skrętu w las za Surwilami, 3 km od nas.</p>
+    <div class="tabs" role="tablist" aria-label="Dla kogo szukasz atrakcji">
+      <button type="button" role="tab" id="t-dzieci" aria-controls="dzieci" aria-selected="true">Dla dzieci</button>
+      <button type="button" role="tab" id="t-dorosli" aria-controls="dorosli" aria-selected="false">Dla dorosłych</button>
     </div>
-    <div class="grid stagger reveal">
-      <div class="attile"><div class="atph"><img src="../img/atrakcje/mamerki.jpg" alt="Bunkry Mamerki (Mauerwald) w lesie na Mazurach" loading="lazy"></div><div class="atbody"><div class="dist">ok. 5 min autem</div><h3>Bunkry w Mamerkach</h3><p>Ogromny kompleks niemieckich bunkrów (Mauerwald) — w tym samym lesie co Gajówka. Pieszo przez las to około godziny w jedną stronę. Autem jedzie się tą samą drogą. Google jej nie zna, dlatego jest mapka.</p><a class="trasa" href="/nocleg-mamerki.html#mapka">Mapka przez las</a></div></div>
-      <div class="attile"><div class="atph"><img src="../img/atrakcje/kanal.jpg" alt="Kanał Mazurski i śluza" loading="lazy"></div><div class="atbody"><div class="dist">śluza 30 min pieszo</div><h3>Kanał Mazurski &amp; śluza</h3><p>Leśne spacery w absolutnej ciszy, a pieszo do śluzy, gdzie czeka park linowy dla całej rodziny.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=Gaj%C3%B3wka%2C%20Kamie%C5%84%201&amp;origin_place_id=ChIJ3ed-ZeUt4kYRFw31BAA1afA&amp;destination=%C5%9Aluza%20Le%C5%9Bniewo%20G%C3%B3rne&amp;destination_place_id=ChIJ8ViTxnst4kYRqTu8acTCCbI&amp;travelmode=walking" target="_blank" rel="noopener">Pokaż trasę pieszo</a></div></div>
-      <div class="attile"><div class="atph"><img src="../img/atrakcje/mamry.jpg" alt="Jezioro Mamry na Mazurach" loading="lazy"></div><div class="atbody"><div class="dist">plaża 10 min autem</div><h3>Jezioro Mamry</h3><p>Drugie co do wielkości jezioro w Polsce — kąpiele, żeglarstwo, widoki. Plaże nad różnymi jeziorami w okolicy.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Pla%C5%BCa%20So%C5%82ecka%20Trygort&amp;destination_place_id=ChIJwezrZvEt4kYRN7PnJl0-oB4&amp;travelmode=driving" target="_blank" rel="noopener">Pokaż trasę</a></div></div>
-      <div class="attile"><div class="atph"><img src="../img/atrakcje/sztynort.jpg" alt="Sztynort — pałac Lehndorffów i port" loading="lazy"></div><div class="atbody"><div class="dist">ok. 15 min autem</div><h3>Sztynort</h3><p>Serce żeglarstwa na Mazurach — zabytkowy port, pałac Lehndorffów i klimatyczna marina.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Port%20Sztynort&amp;travelmode=driving" target="_blank" rel="noopener">Pokaż trasę</a></div></div>
-      <div class="attile"><div class="atph"><img src="../img/atrakcje/wilczy.jpg" alt="Wilczy Szaniec (Wolfsschanze) — bunkry" loading="lazy"></div><div class="atbody"><div class="dist">ok. 30 min autem</div><h3>Wilczy Szaniec</h3><p>Dawna kwatera główna Hitlera (Wolfsschanze) — jedna z najważniejszych pamiątek II wojny. Krótka wyprawa autem.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Wilczy%20Szaniec&amp;destination_place_id=ChIJk-GXI1wl4kYRJRyBd-m3Y08&amp;travelmode=driving" target="_blank" rel="noopener">Pokaż trasę</a></div></div>
-      <div class="attile"><div class="atph"><img src="../img/atrakcje/kajaki.jpg" alt="Spływ kajakowy Krutynią na Mazurach" loading="lazy"></div><div class="atbody"><div class="dist">w okolicy</div><h3>Kajaki i szlaki wodne</h3><p>Spływy Kanałem Mazurskim, Krutynią i okolicznymi jeziorami — dla początkujących i wprawionych.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=KAJAKI%204you%2C%20W%C4%99gorzewo&amp;destination_place_id=ChIJlzeEF6Ir4kYRtmnvFI2q8nU&amp;travelmode=driving" target="_blank" rel="noopener">Pokaż trasę</a></div></div>
-      <div class="attile"><div class="atph"><img src="../img/atrakcje/boyen.jpg" alt="Twierdza Boyen w Giżycku" loading="lazy"></div><div class="atbody"><div class="dist">ok. 45 min autem</div><h3>Twierdza Boyen</h3><p>Potężna XIX-wieczna twierdza w Giżycku — świetna na całodniową wycieczkę z dziećmi.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Twierdza%20Boyen%2C%20Gi%C5%BCycko&amp;travelmode=driving" target="_blank" rel="noopener">Pokaż trasę</a></div></div>
-      <div class="attile"><div class="atph"><img src="../img/atrakcje/plaze.jpg" alt="Plaże nad mazurskimi jeziorami" loading="lazy"></div><div class="atbody"><div class="dist">okoliczne jeziora</div><h3>Plaże</h3><p>Piaszczyste plaże nad jeziorami Mamry, Święcajty i Dargin — każda nieco inna, wszystkie w zasięgu auta.</p></div></div>
-      <div class="attile"><div class="atph"><img src="../img/atrakcje/grzyby.jpg" alt="Borowiki — grzybobranie w mazurskim lesie" loading="lazy"></div><div class="atbody"><div class="dist">tuż za progiem</div><h3>Las i grzybobranie</h3><p>Największy atut — las zaczyna się przy domu. <a href="/v2/las-grzybobranie.html" style="color:var(--gold);font-weight:600">Zobacz przewodnik →</a></p></div></div>
+    <div class="panel" id="dzieci" role="tabpanel" aria-labelledby="t-dzieci">
+      <h2 class="ph2">Atrakcje dla dzieci</h2>
+      <article class="dzien">
+        <div class="dzf"><img src="/img/c/plac-zabaw.webp" alt="Plac zabaw na trawie przy Gajówce" loading="lazy"></div>
+        <div class="dzt"><h3>Blisko domu</h3><p class="dzl">Bez pakowania na cały dzień.</p>
+          <ul>
+            <li><div class="gl"><b>Plac zabaw i basen</b><span class="cz">na miejscu</span></div><p>Trawa do biegania i miejsce na ognisko, a od czerwca do sierpnia także basen.</p></li>
+            <li><div class="gl"><b>Nasze jeziorko w lesie</b><span class="cz">15 min spacerem</span></div><p>Goście łowią ryby bez opłat, obok jest górka na piknik. Plaży tam nie ma.</p><a class="trasa" href="https://www.google.com/maps/dir/54.1974653,21.5967396/54.2015711,21.5778378/" target="_blank" rel="noopener">Trasa</a></li>
+            <li><div class="gl"><b>Bunkry w Mamerkach</b><span class="cz">5 min autem</span></div><p>Wchodzi się do środka i na wieżę widokową. Najlepiej od 6 lat.</p><a class="trasa" href="/nocleg-mamerki.html#mapka">Mapka przez las</a></li>
+            <li><div class="gl"><b>Śluza i park linowy</b><span class="cz">40 min pieszo</span></div><p>Betonowy olbrzym w środku lasu. W wakacje działa przy nim most linowy i tyrolka. Od ilu lat, powiedzą pod numerem <a class="tl" href="tel:+48506688583">506&nbsp;688&nbsp;583</a>.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=Gaj%C3%B3wka%2C%20Kamie%C5%84%201&amp;origin_place_id=ChIJ3ed-ZeUt4kYRFw31BAA1afA&amp;destination=%C5%9Aluza%20Le%C5%9Bniewo%20G%C3%B3rne&amp;destination_place_id=ChIJ8ViTxnst4kYRqTu8acTCCbI&amp;travelmode=walking" target="_blank" rel="noopener">Trasa</a></li>
+            <li><div class="gl"><b>Plaża w Leśniewie</b><span class="cz">5 min autem</span></div><p>Jezioro w strefie ciszy, bez motorówek. Wypożyczysz tam kajak albo łódkę. Po deszczu zapytaj nas, którędy jechać.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=Gaj%C3%B3wka%2C%20Kamie%C5%84%201&amp;origin_place_id=ChIJ3ed-ZeUt4kYRFw31BAA1afA&amp;destination=Mazurska%20Chatka&amp;destination_place_id=ChIJ2Rd5E2Mt4kYReMptY5wxnMc&amp;travelmode=driving" target="_blank" rel="noopener">Trasa</a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="dzien">
+        <div class="dzf"><img src="/img/atrakcje/mamry.webp" alt="Jezioro Święcajty koło Węgorzewa" loading="lazy"></div>
+        <div class="dzt"><h3>Dzień w Węgorzewie</h3><p class="dzl">Drezyna rano, statek po południu.</p>
+          <ul>
+            <li><div class="gl"><b>Drezyna i izba poszukiwaczy skarbów</b><span class="cz">25 min autem</span></div><p>Przejażdżka ręczną albo elektryczną drezyną, a obok wykopane w okolicy eksponaty, o których opowiada przewodnik. Wstęp co łaska.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=WENDRUSZ%20Izba%20Historyczna%2C%20W%C4%99gorzewo&amp;destination_place_id=ChIJg1FRI9Ut4kYR3ZLsZe01uJA&amp;travelmode=driving" target="_blank" rel="noopener">Trasa</a></li>
+            <li><div class="gl"><b>Rejs statkiem</b><span class="cz">30 min autem</span></div><p>Latem, około półtorej godziny po jeziorze. Statek nie przypływa codziennie, więc najpierw zadzwoń: <a class="tl" href="tel:+48793189303">793&nbsp;189&nbsp;303</a>.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Bulwar%20Loir%20et%20Cher%202%2C%20W%C4%99gorzewo&amp;travelmode=driving" target="_blank" rel="noopener">Trasa</a></li>
+            <li><div class="gl"><b>Kajaki po Sapinie</b><span class="cz">25 min autem</span></div><p>Z Pozezdrza do Ogonek, ok. 12 km i 3 godziny. Dziecko płynie z dorosłym, w kamizelce. Pan Mariusz: <a class="tl" href="tel:+48697972568">697&nbsp;972&nbsp;568</a>.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=KAJAKI%204you%2C%20W%C4%99gorzewo&amp;destination_place_id=ChIJlzeEF6Ir4kYRtmnvFI2q8nU&amp;travelmode=driving" target="_blank" rel="noopener">Trasa</a></li>
+            <li><div class="gl"><b>Plaża Sołecka</b><span class="cz">25 min autem</span></div><p>Płytka woda, pomost i toaleta. Dobra dla małych dzieci, w sezonie tłoczna.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Pla%C5%BCa%20So%C5%82ecka%20Trygort&amp;destination_place_id=ChIJwezrZvEt4kYRN7PnJl0-oB4&amp;travelmode=driving" target="_blank" rel="noopener">Trasa</a></li>
+            <li><div class="gl"><b>Gdy pada: glina i krosna</b><span class="cz">30 min autem</span></div><p>Muzeum Kultury Ludowej prowadzi zajęcia z ceramiki i tkactwa. Trzeba się umówić: <a class="tl" href="tel:+48874275278">87&nbsp;427&nbsp;52&nbsp;78</a>.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Muzeum%20Kultury%20Ludowej%2C%20Portowa%201%2C%20W%C4%99gorzewo&amp;travelmode=driving" target="_blank" rel="noopener">Trasa</a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="dzien">
+        <div class="dzf"><img src="/img/atrakcje/wilczy.webp" alt="Bunkier w Wilczym Szańcu" loading="lazy"></div>
+        <div class="dzt"><h3>Dzień w Gierłoży</h3><p class="dzl">Wszystko obok siebie, niecały kilometr.</p>
+          <ul>
+            <li><div class="gl"><b>Mazurolandia</b><span class="cz">30 min autem</span></div><p>Alpaki, kucyki i króliki, małpi gaj, dmuchańce, kolejka i park miniatur. W 2027 roku rodziny wpuszczają od 1 maja. Telefon: <a class="tl" href="tel:+48609933434">609&nbsp;933&nbsp;434</a>.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Mazurolandia%2C%20Parcz&amp;travelmode=driving" target="_blank" rel="noopener">Trasa</a></li>
+            <li><div class="gl"><b>Przejazd wozem pancernym</b><span class="cz">30 min autem</span></div><p>Przy Wilczym Szańcu, polecamy. Zanim obiecasz dzieciom, zapytaj, czy tego dnia jeżdżą: <a class="tl" href="tel:+48897410031">89&nbsp;741&nbsp;00&nbsp;31</a>.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Wilczy%20Szaniec&amp;destination_place_id=ChIJk-GXI1wl4kYRJRyBd-m3Y08&amp;travelmode=driving" target="_blank" rel="noopener">Trasa</a></li>
+            <li><div class="gl"><b>Wilczy Szaniec</b><span class="cz">30 min autem</span></div><p>Kwatera Hitlera, dla dzieci mniej więcej od 10 lat. Z przewodnikiem jest dużo ciekawiej.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Wilczy%20Szaniec&amp;destination_place_id=ChIJk-GXI1wl4kYRJRyBd-m3Y08&amp;travelmode=driving" target="_blank" rel="noopener">Trasa</a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="dzien">
+        <div class="dzf"><img src="/img/atrakcje/boyen.webp" alt="Twierdza Boyen w Giżycku" loading="lazy"></div>
+        <div class="dzt"><h3>Dzień w Giżycku</h3><p class="dzl">Najdalej, ale na cały dzień.</p>
+          <ul>
+            <li><div class="gl"><b>Twierdza Boyen</b><span class="cz">45 min autem</span></div><p>Mury, bramy i korytarze z XIX wieku. Dzieci poniżej 7 lat wchodzą za darmo.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Twierdza%20Boyen%2C%20Gi%C5%BCycko&amp;travelmode=driving" target="_blank" rel="noopener">Trasa</a></li>
+            <li><div class="gl"><b>Most obrotowy</b><span class="cz">45 min autem</span></div><p>Obraca się, żeby przepuścić jachty. Stoi w centrum miasta.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Most%20obrotowy%2C%20Gi%C5%BCycko&amp;travelmode=driving" target="_blank" rel="noopener">Trasa</a></li>
+          </ul>
+        </div>
+      </article>
+      <button type="button" class="btn btn-outline zmien" data-na="dorosli">A co dla dorosłych?</button>
     </div>
+    <div class="panel" id="dorosli" role="tabpanel" aria-labelledby="t-dorosli">
+      <h2 class="ph2">Atrakcje dla dorosłych</h2>
+      <article class="dzien">
+        <div class="dzf"><img src="/img/c/zdjecie_051.webp" alt="Film na ekranie oglądany z balii pod gołym niebem" loading="lazy"></div>
+        <div class="dzt"><h3>Wieczór u nas</h3><p class="dzl">Dzieci śpią albo zostały w domu.</p>
+          <ul>
+            <li><div class="gl"><b>Balia z kinem pod gwiazdami</b><span class="cz">250 zł za dobę</span></div><p>Gorąca woda, ekran w ogrodzie i las dookoła. Drewno w cenie, rozpalamy my.</p><a class="trasa" href="/v2/pytania.html#balia">Jak zamówić</a></li>
+            <li><div class="gl"><b>Sauna w beczce</b><span class="cz">150 zł za sesję</span></div><p>Około dwóch godzin tylko dla Was. Zimą prosto z niej w śnieg.</p><a class="trasa" href="/v2/pytania.html#balia">Jak zamówić</a></li>
+            <li><div class="gl"><b>Las i grzyby</b><span class="cz">na miejscu</span></div><p>Las zaczyna się przy domu. Czasem spotkasz w nim łosia.</p><a class="trasa" href="/v2/las-grzybobranie.html">Gdzie szukać</a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="dzien">
+        <div class="dzf"><img src="/img/atrakcje/mamerki.webp" alt="Porośnięty mchem bunkier w Mamerkach" loading="lazy"></div>
+        <div class="dzt"><h3>Historia w lesie</h3><p class="dzl">Bunkry, śluza i twierdza. Do pierwszych dwóch dojdziesz pieszo.</p>
+          <ul>
+            <li><div class="gl"><b>Mamerki</b><span class="cz">5 min autem</span></div><p>Bunkry zachowane lepiej niż w Wilczym Szańcu. Wejdziesz do środka i na wieżę widokową. Spacer przez las trwa około godziny.</p><a class="trasa" href="/nocleg-mamerki.html#mapka">Mapka przez las</a></li>
+            <li><div class="gl"><b>Kanał Mazurski</b><span class="cz">spacerem</span></div><p>Budowany przez lata, nigdy nieukończony. Do kanału masz 700 m, do wielkiej śluzy ok. 40 minut.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=Gaj%C3%B3wka%2C%20Kamie%C5%84%201&amp;origin_place_id=ChIJ3ed-ZeUt4kYRFw31BAA1afA&amp;destination=%C5%9Aluza%20Le%C5%9Bniewo%20G%C3%B3rne&amp;destination_place_id=ChIJ8ViTxnst4kYRqTu8acTCCbI&amp;travelmode=walking" target="_blank" rel="noopener">Trasa do śluzy</a></li>
+            <li><div class="gl"><b>Wilczy Szaniec</b><span class="cz">30 min autem</span></div><p>Kwatera główna Hitlera. Zostały głównie ruiny, więc weź przewodnika.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Wilczy%20Szaniec&amp;destination_place_id=ChIJk-GXI1wl4kYRJRyBd-m3Y08&amp;travelmode=driving" target="_blank" rel="noopener">Trasa</a></li>
+            <li><div class="gl"><b>Twierdza Boyen</b><span class="cz">45 min autem</span></div><p>Ogromna pruska twierdza w Giżycku. Połącz ją z obiadem w porcie.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Twierdza%20Boyen%2C%20Gi%C5%BCycko&amp;travelmode=driving" target="_blank" rel="noopener">Trasa</a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="dzien">
+        <div class="dzf"><img src="/img/atrakcje/kajaki.webp" alt="Kajaki na mazurskiej rzece Krutyni" loading="lazy"></div>
+        <div class="dzt"><h3>Woda i adrenalina</h3><p class="dzl">Od cichej zatoki po skok w śluzie.</p>
+          <ul>
+            <li><div class="gl"><b>Skok w śluzie</b><span class="cz">40 min pieszo</span></div><p>Na linie do komory śluzy, z 15 albo 20 metrów. Obok tyrolka o długości 110 m. W wakacje, telefon: <a class="tl" href="tel:+48506688583">506&nbsp;688&nbsp;583</a>.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=Gaj%C3%B3wka%2C%20Kamie%C5%84%201&amp;origin_place_id=ChIJ3ed-ZeUt4kYRFw31BAA1afA&amp;destination=%C5%9Aluza%20Le%C5%9Bniewo%20G%C3%B3rne&amp;destination_place_id=ChIJ8ViTxnst4kYRqTu8acTCCbI&amp;travelmode=walking" target="_blank" rel="noopener">Trasa</a></li>
+            <li><div class="gl"><b>Kajakiem po Węgorapie</b><span class="cz">25 min autem</span></div><p>Ok. 14 km i 4 godziny. Szybki nurt i przeszkody, o wywrotkę nietrudno. Pan Mariusz: <a class="tl" href="tel:+48697972568">697&nbsp;972&nbsp;568</a>.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=KAJAKI%204you%2C%20W%C4%99gorzewo&amp;destination_place_id=ChIJlzeEF6Ir4kYRtmnvFI2q8nU&amp;travelmode=driving" target="_blank" rel="noopener">Trasa</a></li>
+            <li><div class="gl"><b>Jachty i skutery wodne</b><span class="cz">15 min autem</span></div><p>Najbliższa wypożyczalnia jest w porcie w Sztynorcie.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Port%20Sztynort&amp;travelmode=driving" target="_blank" rel="noopener">Trasa</a></li>
+            <li><div class="gl"><b>Zatoczki w Radziejach</b><span class="cz">20 min autem</span></div><p>Ukryte miejsca z piaskiem i płytką wodą. Przy odrobinie szczęścia masz całą plażę dla siebie.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=54.1151719%2C21.6076009&amp;travelmode=driving" target="_blank" rel="noopener">Trasa</a></li>
+          </ul>
+        </div>
+      </article>
+      <article class="dzien">
+        <div class="dzf"><img src="/img/c/chalka.webp" alt="Domowa chałka z kruszonką" loading="lazy"></div>
+        <div class="dzt"><h3>Gdzie zjeść</h3><p class="dzl">Jemy tam sami. Nikt nam za to nie płaci.</p>
+          <ul>
+            <li><div class="gl"><b>Córka Rybaka, Sztynort</b><span class="cz">15 min autem</span></div><p>Najlepsza zupa rybna, jaką jedliśmy. Ceny warszawskie.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=C%C3%B3rka%20Rybaka%2C%20Sztynort&amp;destination_place_id=ChIJa7G2elsp4kYRphXnezyDRTI&amp;travelmode=driving" target="_blank" rel="noopener">Trasa</a></li>
+            <li><div class="gl"><b>Baba Pruska, Sztynort</b><span class="cz">15 min autem</span></div><p>Warta swojej ceny. W sezonie zarezerwuj stolik.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Restauracja%20Baba%20Pruska%2C%20Sztynort&amp;destination_place_id=ChIJdUnx6bgp4kYRYzPbEvSnhQ4&amp;travelmode=driving" target="_blank" rel="noopener">Trasa</a></li>
+            <li><div class="gl"><b>Kapryśny Piec, Węgorzewo</b><span class="cz">30 min autem</span></div><p>Niedroga włoska kuchnia. Weź pizzę z gruszką, miodem i salami.</p><a class="trasa" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Kapry%C5%9Bny%20Piec%2C%20W%C4%99gorzewo&amp;destination_place_id=ChIJY1WolFcr4kYRhF8iMpx-eWo&amp;travelmode=driving" target="_blank" rel="noopener">Trasa</a></li>
+            <li><div class="gl"><b>Chałka i pierogi od nas</b><span class="cz">na miejscu</span></div><p>Domowe, na zamówienie. Daj znać 48 godzin przed przyjazdem.</p><a class="trasa" href="/v2/pytania.html#jedzenie">Co możesz zamówić</a></li>
+          </ul>
+        </div>
+      </article>
+      <button type="button" class="btn btn-outline zmien" data-na="dzieci">A co dla dzieci?</button>
+    </div>
+    <p class="atnote">Trasy autem zaczynają się od skrętu w las za Surwilami, 3 km od nas. Godziny i ceny zmieniają się co sezon, więc przed wyjazdem zadzwoń.</p>
   </div>
 </section>
 
-<div class="atcredit">Zdjęcia atrakcji: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (licencje CC / domena publiczna) — Mamerki: Honza Groh (CC BY-SA 3.0) · Wilczy Szaniec: A. Teicher (CC BY-SA 3.0) · Sztynort, Kanał Mazurski i jez. Święcajty: Janericloebe (dom. publiczna) · Twierdza Boyen: Semu (CC BY-SA 4.0) · plaża (jez. Głębokie): Mateusz War. (CC BY-SA 3.0) · Krutynia: „Pit" (CC BY-SA 2.5) · borowik: Adam Maś (CC BY-SA 3.0). Zdjęcia obiektów — własne.</div>
+<div class="atcredit">Zdjęcia okolicy: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (zmniejszone). Mamerki: Honza Groh, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · Wilczy Szaniec: A. Teicher, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · Krutynia: „Pit”, <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a> · Twierdza Boyen: Semu, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · jezioro Święcajty: Janericloebe, domena publiczna. Pozostałe zdjęcia są nasze.</div>
 
-<section class="band" style="background:linear-gradient(rgba(20,32,25,.4),rgba(20,32,25,.55)),url('../img/lesne_10.jpg') center/cover">
+<section class="band" style="background:linear-gradient(rgba(20,32,25,.4),rgba(20,32,25,.55)),url('/img/c/lesne_10.webp') center/cover">
   <div class="reveal">
     <span class="eyebrow" style="color:#f0d9b3">Baza wypadowa</span>
     <h2>Rano w ciszy, po południu w drodze</h2>
-    <p>Z Gajówki jednego dnia zwiedzisz bunkry, drugiego popłyniesz kajakiem, a wieczorem wrócisz do lasu i balii.</p>
+    <p>Jednego dnia bunkry, drugiego kajak, a wieczorem balia pod gwiazdami.</p>
   </div>
 </section>
 
@@ -97,13 +174,30 @@
 
 <footer>
   <div class="logo">Gajówka i Apartamenty</div>
-  <div class="fnav"><a href="/v2/">Start</a><a href="/v2/obiekty.html">Domy i ceny</a><a href="/v2/atrakcje.html">Atrakcje</a><a href="/v2/las-grzybobranie.html">Las i grzyby</a><a href="/v2/o-nas.html">O nas</a><a href="/v2/#kontakt">Kontakt</a><a href="/polityka-prywatnosci.html">Prywatność</a></div>
+  <div class="fnav"><a href="/v2/">Start</a><a href="/v2/obiekty.html">Domy i ceny</a><a href="/v2/atrakcje.html">Atrakcje</a><a href="/v2/las-grzybobranie.html">Las i grzyby</a><a href="/v2/o-nas.html">O nas</a><a href="/v2/pytania.html">Pytania</a><a href="/v2/#kontakt">Kontakt</a><a href="/blog/">Blog</a><a href="/polityka-prywatnosci.html">Prywatność</a></div>
   <p>Leśniczówka z XIX wieku · Leśniewo k. Węgorzewa · Mazury</p>
   <p style="margin-top:6px">PODGLĄD v2 · <a href="/">← obecna strona</a></p>
 </footer>
 
 <script>
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px 35% 0px'});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
+</script>
+<script>
+(function(){
+  var T=['dzieci','dorosli'];
+  function pokaz(id,przewin){
+    T.forEach(function(x){var on=x===id,t=document.getElementById('t-'+x);document.getElementById(x).hidden=!on;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;});
+    if(przewin)document.getElementById(id).scrollIntoView();
+  }
+  function zAdresu(){var h=location.hash.slice(1);return T.indexOf(h)>-1?h:'';}
+  T.forEach(function(x,i){var t=document.getElementById('t-'+x);
+    t.addEventListener('click',function(){pokaz(x);history.replaceState(null,'','#'+x);});
+    t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=T[1-i];pokaz(n);history.replaceState(null,'','#'+n);document.getElementById('t-'+n).focus();}});});
+  document.querySelectorAll('.zmien').forEach(function(b){b.addEventListener('click',function(){pokaz(b.dataset.na,true);history.replaceState(null,'','#'+b.dataset.na);});});
+  window.addEventListener('hashchange',function(){if(zAdresu())pokaz(zAdresu(),true);});
+  pokaz(zAdresu()||'dzieci',false);
+  if(zAdresu()){var skok=function(){document.getElementById(zAdresu()).scrollIntoView({behavior:'instant'});};skok();window.addEventListener('load',skok);}
+})();
 </script>
 <script src="/v2/assets/wspolne.js"></script>
 </body>

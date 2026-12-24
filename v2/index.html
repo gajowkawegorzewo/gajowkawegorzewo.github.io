@@ -117,7 +117,7 @@ section{padding:106px 0}
 .band h2{color:#fff;font-size:clamp(32px,5vw,60px)}
 .band p{max-width:560px;margin:18px auto 0;font-size:18px;font-weight:300}
 /* CHWILE — mozaika dnia (jedno zdjęcie wycięte jak domek) */
-.moments{background:var(--cream);overflow:hidden}
+.moments{background:#fff;overflow:hidden}
 .mgrid{display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1180px;margin:48px auto 0;padding:0 24px}
 .mtm{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:var(--green)}
 .mtm img,.mtm video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.19,1,.22,1)}
@@ -131,7 +131,7 @@ section{padding:106px 0}
 .mgoogle .stars{color:var(--gold);letter-spacing:3px;font-size:15px;margin:4px 0 6px}
 .mgoogle .gsub{font-size:12px;color:rgba(255,255,255,.72)}
 .mgoogle a{margin-top:12px;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-lt);font-weight:600}
-@media(max-width:860px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mtm.roof{margin-top:0;clip-path:none;border-radius:6px}.mtm:nth-child(7){grid-column:1/-1;aspect-ratio:16/9}.mgoogle{grid-column:1/-1;aspect-ratio:auto;padding:26px 16px}.mgoogle a{font-size:14px;letter-spacing:.3px;text-transform:none;padding:8px}}
+@media(max-width:860px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mtm.roof{margin-top:0;clip-path:none;border-radius:6px}.mgoogle{grid-column:1/-1;aspect-ratio:auto;padding:26px 16px}.mgoogle a{font-size:14px;letter-spacing:.3px;text-transform:none;padding:8px}}
 /* REZERWACJA BEZPOŚREDNIA — korzyści */
 .direct{text-align:center}
 .dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:48px}
@@ -225,20 +225,21 @@ footer a{color:var(--gold-lt)}
 @media(max-width:900px){.przg{grid-template-columns:1fr;gap:52px}.talerz{left:auto;right:12px;width:118px;height:118px}.talerz b{font-size:50px;line-height:36px}}
 </style>
 <link rel="icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/v2/assets/wspolne.css">
+<link rel="stylesheet" href="/v2/assets/wspolne.css?v=3">
 </head>
 <body class="nojs">
 
 <nav id="nav">
-  <a href="#top" class="logo">Gajówka<small>podgląd</small></a>
+  <a href="#top" class="logo">Gajówka</a>
   <button class="navtoggle" type="button" aria-controls="navlinks">Menu</button>
   <div class="links" id="navlinks">
     <a href="/v2/obiekty.html">Domy i ceny</a>
-    <a href="#przyjecia">Przyjęcia</a>
     <a href="/v2/atrakcje.html">Atrakcje</a>
+    <a href="/v2/#przyjecia">Przyjęcia</a>
     <a href="/v2/o-nas.html">O nas</a>
-    <a href="#dojazd">Dojazd</a>
-    <a href="#kontakt">Kontakt</a>
+    <a href="/v2/pytania.html">Pytania</a>
+    <a href="/v2/#dojazd">Dojazd</a>
+    <a href="/v2/#kontakt">Kontakt</a>
     <a href="/v2/rezerwacja.html" class="btn btn-ghost">Wolne terminy</a>
   </div>
 </nav>
@@ -250,7 +251,8 @@ footer a{color:var(--gold-lt)}
     <div class="brand"><h1 class="wm">Gajówka<em>i Apartamenty</em></h1></div>
   </div>
   <div class="herofoot">
-    <p>Ceglany dom albo jeden z trzech apartamentów w mazurskim lesie, pół godziny autem z Węgorzewa.</p>
+    <div class="hfl"><p>Ceglana leśniczówka i trzy apartamenty w środku lasu. Do jeziora Mamry masz 5 minut autem.</p>
+    <a class="oceny" href="#opinie" aria-label="Oceny gości: 9,8 na 10 na Booking, 4,9 na 5 w Google, 4,86 na 5 na Airbnb"><span><b>9,8</b>/10 Booking</span><span><b>4,9</b>/5 Google</span><span><b>4,86</b>/5 Airbnb</span></a></div>
     <div class="kcta"><a href="/v2/rezerwacja.html" class="btn btn-gold">Wolne terminy</a><a href="/v2/obiekty.html" class="btn btn-ghost">Domy i ceny</a></div>
   </div>
 </section>
@@ -268,41 +270,33 @@ footer a{color:var(--gold-lt)}
   </div>
 </section>
 
-<section class="prz cream" id="przyjecia">
-  <div class="wrap przg reveal">
-    <div class="przi"><img src="/img/c/zdjecie_004.webp" alt="Długi stół w salonie Gajówki" loading="lazy"><div class="talerz"><span>do</span><b>34</b><span>osób</span></div></div>
-    <div><span class="eyebrow">Chrzciny, komunie, urodziny</span><h2>Rodzina się nie mieści?</h2><p class="lead">U nas się zmieści. Przyjęcie robicie w starej leśniczówce pod Węgorzewem, a nie na sali.</p>
-      <ul><li><b>Długi stół i salon z kominkiem</b> w ceglanym domu z XIX wieku</li><li><b>Ogród dla dzieci:</b> plac zabaw, trawa i miejsce na ognisko</li><li><b>Nocleg na miejscu</b> dla rodziny z daleka</li><li><b>Domowe wypieki i pierogi</b> na zamówienie, minimum 48 godzin wcześniej</li></ul>
-      <a class="btn btn-gold" href="tel:+48574753831">Zadzwoń: 574 753 831</a><p class="maly">Kamila powie, które terminy są wolne i ile to kosztuje.</p></div>
-  </div>
-</section>
-
-<section class="intro">
-  <div class="wrap reveal">
-    <span class="eyebrow">Nasza historia</span>
-    <h2>Leśniczówka ukryta w lesie</h2>
-    <p>Gajówka to leśniczówka z XIX wieku, schowana w sercu mazurskiego lasu pod Leśniewem koło Węgorzewa. Tu budzi Cię śpiew ptaków, a nie budzik — a na ścianach wciąż widać oryginalne, niemieckie napisy sprzed ponad stu lat.</p>
-    <div class="sig">Zostaw zgiełk za sobą — i po prostu bądźcie razem.</div>
-  </div>
-</section>
-
-<section class="atuty" id="atuty">
+<section class="dlacz" id="okolica">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Co u nas znajdziesz</span><h2>Wszystko, czego trzeba do ciszy</h2></div>
-    <div class="feats stagger reveal">
-      <div class="feat"><div class="ic"><svg viewBox="0 0 32 32"><path d="M17 3c1 5 5 7 5 12a6 6 0 0 1-12 0c0-2.5 1.2-4 2.6-5C13 13 14 14.5 14 16c0-4 1-7 3-13z"/></svg></div><b>Balia &amp; sauna</b><span>cały rok</span></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 32 32"><path d="M16 4c-5.5 6.5-8.5 10-8.5 13.8a8.5 8.5 0 0 0 17 0C24.5 14 21.5 10.5 16 4z"/></svg></div><b>Basen</b><span>latem (VI–VIII)</span></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 32 32"><path d="M16 4l5.5 8.5H18l5.5 8.5H8.5L14 12.5h-3.5L16 4z"/><line x1="16" y1="21" x2="16" y2="27"/></svg></div><b>Las dookoła</b><span>cisza i prywatność</span></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 32 32"><path d="M5 16c4.5-6.5 14.5-6.5 19 0-4.5 6.5-14.5 6.5-19 0z"/><path d="M24 16l4-3.5v7z"/><circle cx="11" cy="14" r="1.1"/></svg></div><b>Własne jeziorko</b><span>na wędkowanie</span></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 32 32"><ellipse cx="11" cy="12" rx="2" ry="2.8"/><ellipse cx="16" cy="10.5" rx="2" ry="3"/><ellipse cx="21" cy="12" rx="2" ry="2.8"/><path d="M16 14.5c-3 0-5.5 2.2-5.5 4.8 0 2.3 2 3.2 5.5 3.2s5.5-.9 5.5-3.2c0-2.6-2.5-4.8-5.5-4.8z"/></svg></div><b>Pet-friendly</b><span>pupil mile widziany</span></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 32 32"><path d="M3 12c3 0 3 2.6 6.5 2.6S13 12 16 12s3 2.6 6.5 2.6S26 12 29 12"/><path d="M3 19c3 0 3 2.6 6.5 2.6S13 19 16 19s3 2.6 6.5 2.6S26 19 29 19"/></svg></div><b>Kanał Mazurski</b><span>700 m od progu</span></div>
+    <div class="sec-head reveal"><span class="eyebrow">Dlaczego tutaj</span><h2>Las, jeziora i cisza</h2><p class="lead">Dom stoi w środku lasu od XIX wieku. Na ścianie wciąż są ślady po kulach, bo nigdy ich nie zamalowaliśmy. <a href="/v2/o-nas.html">Poznaj historię domu</a></p></div>
+    <div class="mozaika reveal">
+      <a class="kaf wys" href="/v2/las-grzybobranie.html"><img src="/img/c/losie.webp" alt="Łoś w lesie koło Gajówki" loading="lazy"><span><b>Łoś na spacerze</b>Las zaczyna się przy domu.</span></a>
+      <a class="kaf wys" href="/v2/pytania.html#balia"><img src="/img/c/zdjecie_051.webp" alt="Film na ekranie oglądany z balii pod gołym niebem" loading="lazy"><span><b>Kino z balii</b>Gorąca woda, film i gwiazdy.</span></a>
+      <a class="kaf" href="/nocleg-mamerki.html#mapka"><img src="/img/atrakcje/mamerki.webp" alt="Bunkier w Mamerkach" loading="lazy"><span><b>Bunkry w Mamerkach</b>5 minut autem albo godzina lasem.</span></a>
+      <a class="kaf" href="/v2/atrakcje.html#dorosli"><img src="/img/atrakcje/kanal.webp" alt="Śluza na Kanale Mazurskim" loading="lazy"><span><b>Kanał Mazurski</b>700 m od progu.</span></a>
+      <a class="kaf szer" href="/v2/atrakcje.html#dzieci"><img src="/img/atrakcje/mamry.webp" alt="Jezioro Święcajty koło Węgorzewa" loading="lazy"><span><b>Jezioro Mamry</b>5 minut autem od domu.</span></a>
+      <a class="kaf tekst" href="/v2/atrakcje.html#dorosli"><span><b>Sztynort</b>Port, żaglówki i najlepsza zupa rybna, jaką jedliśmy. 15 minut autem.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="zkim cream" id="atrakcje">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Atrakcje</span><h2>Z kim przyjeżdżasz?</h2></div>
+    <div class="dwa reveal">
+      <a href="/v2/atrakcje.html#dzieci"><img src="/img/c/plac-zabaw.webp" alt="Plac zabaw na trawie przy Gajówce" loading="lazy"><span class="dt"><b>Z dziećmi</b><span>Alpaki i dmuchańce, drezyna, statek, przejazd wozem pancernym</span><em>Atrakcje dla dzieci</em></span></a>
+      <a href="/v2/atrakcje.html#dorosli"><img src="/img/atrakcje/kajaki.webp" alt="Kajaki na mazurskiej rzece" loading="lazy"><span class="dt"><b>Tylko dorośli</b><span>Skok w śluzie, szybki spływ Węgorapą, bunkry, kolacja w Sztynorcie</span><em>Atrakcje dla dorosłych</em></span></a>
     </div>
   </div>
 </section>
 
 <section class="moments" id="chwile">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">W Gajówce</span><h2>Chwile z Twojego dnia</h2><p class="lead">Tak wygląda zwykły dzień u nas — od śniadania na tarasie po balię pod gwiazdami.</p></div>
+    <div class="sec-head reveal"><span class="eyebrow">Na miejscu</span><h2>Chwile z Twojego dnia</h2><p class="lead">Balia i sauna działają cały rok, basen od czerwca do sierpnia. Możesz przyjechać z psem.</p></div>
   </div>
   <div class="mgrid reveal">
     <div class="mtm"><img src="/img/c/lesne_04.webp" alt="Śniadanie na tarasie" loading="lazy"><span class="cap">Śniadanie na tarasie</span></div>
@@ -312,13 +306,7 @@ footer a{color:var(--gold-lt)}
     <div class="mtm"><img src="/img/c/zdjecie_039.webp" alt="Poranek z widokiem na las" loading="lazy"><span class="cap">Poranek z widokiem na las</span></div>
     <div class="mtm"><img src="/img/c/zdjecie_029.webp" alt="Zima w leśniczówce" loading="lazy"><span class="cap">Zima w leśniczówce</span></div>
     <div class="mtm"><video class="mv" muted loop playsinline preload="none" poster="../img/lesne_03.jpg" data-src="../img/video/natura.mp4"></video><span class="cap">Dzika natura tuż za progiem</span></div>
-    <div class="mgoogle">
-      <div class="gg">Google</div>
-      <div class="score">4,9<small>/5</small></div>
-      <div class="stars">★★★★★</div>
-      <div class="gsub">na podstawie 95 opinii</div>
-      <a href="https://www.google.com/maps?cid=17323435715856764183" target="_blank" rel="noopener">Zobacz opinie →</a>
-    </div>
+    <a class="mtm" href="/v2/pytania.html#jedzenie"><img src="/img/c/chalka.webp" alt="Domowa chałka z kruszonką" loading="lazy"><span class="cap">Chałka na zamówienie</span></a>
   </div>
 </section>
 
@@ -334,17 +322,12 @@ footer a{color:var(--gold-lt)}
   </div>
 </section>
 
-<section id="okolica">
-  <div class="narrow">
-    <div class="sec-head reveal"><span class="eyebrow">Okolica</span><h2>Co masz w zasięgu</h2><p class="lead">Kliknij miejsce, a Google Maps pokaże trasę. Autem startuje od skrętu w las za Surwilami, 3 km od nas.</p></div>
-    <div class="reveal">
-      <a class="okrow" href="https://www.google.com/maps/dir/?api=1&amp;origin=Gaj%C3%B3wka%2C%20Kamie%C5%84%201&amp;origin_place_id=ChIJ3ed-ZeUt4kYRFw31BAA1afA&amp;destination=%C5%9Aluza%20Le%C5%9Bniewo%20G%C3%B3rne&amp;destination_place_id=ChIJ8ViTxnst4kYRqTu8acTCCbI&amp;travelmode=walking" target="_blank" rel="noopener"><span class="ok-n">Śluza na Kanale Mazurskim</span><span class="ok-s">spacer lasem, przy śluzie park linowy</span><span class="ok-d">30 min pieszo →</span></a>
-      <a class="okrow" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Pla%C5%BCa%20So%C5%82ecka%20Trygort&amp;destination_place_id=ChIJwezrZvEt4kYRN7PnJl0-oB4&amp;travelmode=driving" target="_blank" rel="noopener"><span class="ok-n">Plaża Sołecka nad jeziorem Mamry</span><span class="ok-s">dobra dla małych dzieci</span><span class="ok-d">10 min autem →</span></a>
-      <a class="okrow" href="/nocleg-mamerki.html#mapka" target="_blank" rel="noopener"><span class="ok-n">Bunkry w Mamerkach</span><span class="ok-s">dawna kwatera wojsk lądowych; mapka drogi przez las</span><span class="ok-d">ok. 5 min autem →</span></a>
-      <a class="okrow" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Port%20Sztynort&amp;travelmode=driving" target="_blank" rel="noopener"><span class="ok-n">Port w Sztynorcie</span><span class="ok-s">żaglówki, tawerny i pałac</span><span class="ok-d">ok. 15 min autem →</span></a>
-      <a class="okrow" href="https://www.google.com/maps/dir/?api=1&amp;origin=54.17581%2C21.59461&amp;destination=Wilczy%20Szaniec&amp;destination_place_id=ChIJk-GXI1wl4kYRJRyBd-m3Y08&amp;travelmode=driving" target="_blank" rel="noopener"><span class="ok-n">Wilczy Szaniec</span><span class="ok-s">kwatera Hitlera</span><span class="ok-d">ok. 30 min autem →</span></a>
-    </div>
-    <div class="kcta reveal"><a href="/v2/atrakcje.html" class="btn btn-outline">Zobacz wszystkie atrakcje →</a></div>
+<section class="prz" id="przyjecia">
+  <div class="wrap przg reveal">
+    <div class="przi"><img src="/img/c/zdjecie_004.webp" alt="Długi stół w salonie Gajówki" loading="lazy"><div class="talerz"><span>do</span><b>34</b><span>osób</span></div></div>
+    <div><span class="eyebrow">Chrzciny, komunie, urodziny</span><h2>Rodzina się nie mieści?</h2><p class="lead">U nas się zmieści. Przyjęcie robicie w starej leśniczówce pod Węgorzewem, a nie na sali.</p>
+      <ul><li><b>Długi stół i salon z kominkiem</b> w ceglanym domu z XIX wieku</li><li><b>Ogród dla dzieci:</b> plac zabaw, trawa i miejsce na ognisko</li><li><b>Nocleg na miejscu</b> dla rodziny z daleka</li><li><b>Domowe wypieki i pierogi</b> na zamówienie, minimum 48 godzin wcześniej</li></ul>
+      <a class="btn btn-gold" href="tel:+48574753831">Zadzwoń: 574 753 831</a><p class="maly">Kamila powie, które terminy są wolne i ile to kosztuje.</p></div>
   </div>
 </section>
 
@@ -378,22 +361,9 @@ footer a{color:var(--gold-lt)}
   <div id="djmap"></div>
 </section>
 
-<section class="direct cream">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Rezerwacja bezpośrednia</span><h2>Rezerwuj wprost u nas</h2><p class="lead">Bez pośredników i prowizji platform — taniej dla Ciebie, prościej dla nas.</p></div>
-    <div class="dgrid stagger reveal">
-      <div class="ditem"><div class="di"><svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9-9 9z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg></div><b>Najlepsza cena</b><span>Bez prowizji Booking czy Airbnb — płacisz mniej niż przez portale.</span></div>
-      <div class="ditem"><div class="di"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg></div><b>Bezpośredni kontakt</b><span>Rozmawiasz wprost z gospodarzami, nie z infolinią pośrednika.</span></div>
-      <div class="ditem"><div class="di"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b>Elastyczność</b><span>Łatwiej dogadać termin, dodatki — balię, saunę, domowe jedzenie.</span></div>
-      <div class="ditem"><div class="di"><svg viewBox="0 0 24 24"><path d="M12 21C5 14 4 9.5 6.8 7 9 5 11 6.5 12 8c1-1.5 3-3 5.2-1 2.8 2.5 1.8 7-5.2 14z"/></svg></div><b>Wspierasz rodzinę</b><span>Pieniądze zostają u lokalnych gospodarzy, nie u pośrednika.</span></div>
-    </div>
-    <div class="kcta reveal" style="margin-top:42px"><a href="/v2/rezerwacja.html" class="btn btn-gold">Sprawdź wolne terminy</a></div>
-  </div>
-</section>
-
 <section class="kontakt" id="kontakt">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Zapraszamy</span><h2>Skontaktuj się z nami</h2></div>
+    <div class="sec-head reveal"><span class="eyebrow">Zapraszamy</span><h2>Zadzwoń do nas</h2><p class="lead">Rezerwując wprost, nie płacisz prowizji portali. Łatwiej też dogadać termin, balię czy domowe jedzenie.</p></div>
     <div class="kgrid reveal">
       <div class="kcard"><h3>Kamila</h3><div class="role">Rezerwacje</div><a href="tel:+48574753831" class="tel">574 753 831</a><a href="https://wa.me/48574753831" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp</a></div>
       <div class="kcard"><h3>Pan Janusz</h3><div class="role">Właściciel obiektu — na miejscu</div><a href="tel:+48608502327" class="tel">608 502 327</a><a href="https://wa.me/48608502327" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp</a></div>
@@ -417,9 +387,10 @@ footer a{color:var(--gold-lt)}
 
 <footer>
   <div class="logo">Gajówka i Apartamenty</div>
-  <p><a href="/v2/las-grzybobranie.html">Las i grzyby</a> · <a href="/blog/">Blog</a> · <a href="/polityka-prywatnosci.html">Prywatność</a></p>
+  <div class="fnav"><a href="/v2/">Start</a><a href="/v2/obiekty.html">Domy i ceny</a><a href="/v2/atrakcje.html">Atrakcje</a><a href="/v2/las-grzybobranie.html">Las i grzyby</a><a href="/v2/o-nas.html">O nas</a><a href="/v2/pytania.html">Pytania</a><a href="/v2/#kontakt">Kontakt</a><a href="/blog/">Blog</a><a href="/polityka-prywatnosci.html">Prywatność</a></div>
   <p>Leśniczówka z XIX wieku · Leśniewo k. Węgorzewa · Mazury</p>
   <p style="margin-top:8px"><a href="https://www.instagram.com/sengajowego.mazury/" target="_blank" rel="noopener" style="color:var(--gold-lt)">Instagram @sengajowego.mazury</a></p>
+  <p style="margin-top:6px">Zdjęcia: Mamerki, Honza Groh (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>); Krutynia, „Pit” (<a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>); kanał i jezioro, Janericloebe; <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.</p>
   <p style="margin-top:6px">PODGLĄD v2 · <a href="/">← obecna strona</a></p>
 </footer>
 
