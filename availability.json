@@ -227,6 +227,11 @@
       "source": "Booking"
     },
     {
+      "from": "2027-01-23",
+      "to": "2027-01-24",
+      "source": "Booking"
+    },
+    {
       "from": "2027-02-19",
       "to": "2027-02-21",
       "source": "Booking"
