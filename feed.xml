@@ -5,9 +5,16 @@
     <link>https://gajowkawegorzewo.pl/blog/</link>
     <description>Praktyczne przewodniki po Mazurach i okolicach Węgorzewa: atrakcje, transport, domki, sezon, wydarzenia. Pisane lokalnie, bez clickbaitu.</description>
     <language>pl-PL</language>
-    <lastBuildDate>Tue, 22 Dec 2026 11:04:11 GMT</lastBuildDate>
-    <pubDate>Tue, 22 Dec 2026 10:00:00 GMT</pubDate>
+    <lastBuildDate>Fri, 25 Dec 2026 08:13:37 GMT</lastBuildDate>
+    <pubDate>Fri, 25 Dec 2026 10:00:00 GMT</pubDate>
     <atom:link href="https://gajowkawegorzewo.pl/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Biegi, triathlony i rower na Mazurach 2027 — kalendarz | Gajówka</title>
+      <link>https://gajowkawegorzewo.pl/blog/biegi-triathlon-rower-mazury-2027-kalendarz.html</link>
+      <guid isPermaLink="true">https://gajowkawegorzewo.pl/blog/biegi-triathlon-rower-mazury-2027-kalendarz.html</guid>
+      <pubDate>Fri, 25 Dec 2026 10:00:00 GMT</pubDate>
+      <description>Zawody na Mazurach 2027: Gran Fondo Ełk 22–23 maja, triathlon w Gołdapi 4 lipca, gravel w Gołdapi i Mikołajkach. Daty, dystanse, opłaty i nocleg.</description>
+    </item>
     <item>
       <title>Festiwale i koncerty Mazury lato 2027 — kalendarz | Gajówka</title>
       <link>https://gajowkawegorzewo.pl/blog/festiwale-koncerty-mazury-lato-2027-kalendarz.html</link>
@@ -140,13 +147,6 @@
       <guid isPermaLink="true">https://gajowkawegorzewo.pl/blog/wieczor-panienski-kawalerski-mazury-domek-2026.html</guid>
       <pubDate>Mon, 28 Sep 2026 10:00:00 GMT</pubDate>
       <description>Wieczór panieński lub kawalerski w domku na Mazurach: dla ilu osób, ile kosztuje na osobę, plan weekendu z balią i sauną, cisza nocna, bezpieczeństwo i dojazd.</description>
-    </item>
-    <item>
-      <title>Mazury dla seniorów 2026 — spokojny wypoczynek i nocleg | Gajówka</title>
-      <link>https://gajowkawegorzewo.pl/blog/mazury-dla-seniorow-spokojny-wypoczynek-nocleg-2026.html</link>
-      <guid isPermaLink="true">https://gajowkawegorzewo.pl/blog/mazury-dla-seniorow-spokojny-wypoczynek-nocleg-2026.html</guid>
-      <pubDate>Sun, 27 Sep 2026 10:00:00 GMT</pubDate>
-      <description>Mazury dla seniorów: kiedy jechać, Bilet Seniora 30% w PKP Intercity, nocleg bez stresu (schody, łazienka), spokojne atrakcje wokół Węgorzewa i pomoc medyczna.</description>
     </item>
   </channel>
 </rss>
