@@ -558,6 +558,7 @@ section.chwile{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:8p
 .oc .nag{flex:0 0 100%;border:0;padding:14px 0 0;font-size:14px;}
 .oc .nag b,.oc .nag i{display:inline;font:inherit;margin:0;opacity:1;color:#fff;}
 .oc .nag b{color:#f6e3bb;font-weight:700;margin-right:5px;}
+.oc .stan{flex:0 0 100%;border:0;padding:7px 0 0;font-size:12.5px;line-height:1.35;color:rgba(255,255,255,.8);}
 .hero-dom{height:100svh;}
 .hero-dom .oc{left:max(48px,calc((100vw - 1240px)/2));bottom:40px;}
 @media(max-width:768px){.hero-dom .oc{left:20px;right:20px;bottom:24px;justify-content:space-between;}.oc span{padding:0 0 0 14px;}.oc b{font-size:23px;}.oc i{font-size:12.5px;margin-top:5px;}}
