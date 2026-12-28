@@ -10,7 +10,7 @@
 <script>document.documentElement.className='js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#1d3227">
@@ -73,20 +73,44 @@ body.menuopen{overflow:hidden}
 .mega .mclose{position:absolute;top:22px;right:30px;z-index:5;background:none;border:0;color:#fff;font-size:30px;cursor:pointer;line-height:1}
 .mega .mbrand{position:absolute;top:22px;left:30px;z-index:5;color:#fff;font-family:var(--serif);font-size:22px;font-weight:600;opacity:.9}
 
-/* HERO: dom na zdjęciu, pod nim jedno zdanie i dwa przyciski */
-.seq{padding:0;display:flex;flex-direction:column;height:100vh;height:100svh;min-height:600px}
-.pin{position:relative;flex:1;min-height:0;overflow:hidden;text-align:center}
-.pin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.pin .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,28,22,.62),rgba(18,28,22,.3) 42%,transparent 62%)}
-.brand{position:relative;padding:0 24px;margin-top:clamp(84px,13vh,130px);animation:wejscie .9s cubic-bezier(.22,1,.36,1) both}
-.brand .wm{font-family:var(--serif);font-weight:500;font-size:clamp(54px,7.4vw,96px);color:#fff;line-height:1;text-shadow:0 2px 26px rgba(0,0,0,.45)}
-.brand .wm em{display:block;font-style:italic;color:#f7e3bf;font-size:.5em;margin-top:4px}
-.herofoot{background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;gap:20px 44px;flex-wrap:wrap;padding:24px 28px;text-align:center}
-.herofoot p{font-size:18px;line-height:1.5;max-width:520px}
-.herofoot .kcta{margin:0}
-@media(min-width:901px){.brand{text-align:left;padding-left:clamp(40px,6vw,110px);margin-top:clamp(110px,20vh,220px)}}
-@keyframes wejscie{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
-@media(max-width:900px){.seq{height:calc(100vh - 64px);height:calc(100svh - 64px);min-height:560px}.herofoot{padding:18px 20px 20px;gap:14px}.herofoot p{font-size:16px}.herofoot .kcta{gap:10px;width:100%}.herofoot .btn-gold{display:none}.herofoot .btn-ghost{flex:1;background:var(--gold);border-color:var(--gold);color:#1d2a1f}}
+/* PIERWSZY EKRAN: ceglany dom na całą szerokość, tekst po lewej, oceny jedną spokojną linią */
+.front{position:relative;padding:0;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#2b2a33;color:#fff}
+.front picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom}
+.front::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,28,20,.5) 0%,rgba(17,28,20,0) 16%),linear-gradient(90deg,rgba(17,28,20,.86) 0%,rgba(17,28,20,.66) 34%,rgba(17,28,20,0) 66%),linear-gradient(0deg,rgba(17,28,20,.72) 0%,rgba(17,28,20,0) 30%)}
+.ft{position:absolute;z-index:2;top:50%;left:max(48px,calc((100vw - 1240px)/2));max-width:610px;transform:translateY(-54%)}
+.ftag{font-size:14px;font-weight:600;letter-spacing:.4px;color:#f0d9a4;margin-bottom:14px}
+.ft h1{font:400 clamp(46px,5.6vw,82px)/1 "Playfair Display",Georgia,serif;letter-spacing:-1px;color:#fff;margin-bottom:22px}
+.ft h1 em{display:block;font-style:italic;color:#f0cf86}
+.ft p{font-size:18px;line-height:1.6;font-weight:400;max-width:26em;margin-bottom:28px}
+.ft .kcta{margin:0;justify-content:flex-start;gap:12px}
+.ft .btn{font-size:14px;letter-spacing:.3px;text-transform:none;border-radius:4px;padding:14px 26px}
+.ft .btn-gold{color:#1d2a1f;box-shadow:none}
+.oc{position:absolute;z-index:2;display:flex;color:#fff;text-decoration:none;text-shadow:0 1px 10px rgba(0,0,0,.55);}
+.oc span{padding:0 26px;border-left:1px solid rgba(255,255,255,.28);}
+.oc span:first-child{padding-left:0;border-left:0;}
+.oc b{display:block;font:400 27px/1 "Playfair Display",Georgia,serif;font-feature-settings:"lnum" 1;color:#f6e3bb;}
+.oc i{display:block;font-style:normal;font-size:13px;line-height:1.2;margin-top:7px;opacity:.88;}
+.oc small{font:400 14px/1 inherit;font-size:14px;opacity:.75;margin-left:1px;}
+.oc{flex-wrap:wrap;max-width:560px;}
+.oc .nag{flex:0 0 100%;border:0;padding:14px 0 0;font-size:14px;}
+.oc .nag b,.oc .nag i{display:inline;font:inherit;margin:0;opacity:1;color:#fff;}
+.oc .nag b{color:#f6e3bb;font-weight:700;margin-right:5px;}
+.front .oc{left:max(48px,calc((100vw - 1240px)/2));bottom:40px}
+@media(max-width:900px){
+  .front{height:calc(100vh - 64px);height:calc(100svh - 64px);min-height:560px}
+  .ft{top:76px;left:20px;right:20px;max-width:560px;transform:none}
+  .ftag{margin-bottom:8px;font-size:13px}.ft h1{font-size:44px;margin-bottom:12px}.ft p{font-size:16px;line-height:1.5;margin-bottom:18px}
+  .ft .kcta{gap:10px}.ft .btn{padding:13px 18px}
+  .front .oc{left:20px;right:20px;bottom:22px;justify-content:space-between;max-width:560px}.oc span{padding:0 0 0 14px}.oc b{font-size:23px}.oc i{font-size:12.5px;margin-top:5px}
+}
+@media(max-width:768px){.front::after{background:linear-gradient(180deg,rgba(22,24,44,.74) 0%,rgba(22,24,44,.5) 34%,rgba(22,24,44,0) 58%),linear-gradient(0deg,rgba(17,28,20,.72) 0%,rgba(17,28,20,0) 28%)}}
+
+@media(max-width:768px){.oc .nag{padding-top:12px;font-size:13px;}.ft .btn-ghost{background:rgba(17,28,20,.38);}}
+@media(max-width:768px) and (max-height:700px){.oc .nag{display:none;}}
+@media(max-width:768px){.oc small{font-size:12px;}}
+@media(max-width:480px){.ft .kcta{gap:9px;flex-wrap:nowrap}.ft .btn{padding:13px 13px;letter-spacing:0;white-space:nowrap}}
+@media(max-width:380px){.ft .btn{font-size:13px;padding:12px 11px}.ft p{font-size:15.5px}}
+@media(max-width:768px) and (max-height:700px){.front picture img{object-position:center 22%}}
 
 /* SEKCJE */
 section{padding:106px 0}
@@ -187,7 +211,7 @@ footer a{color:var(--gold-lt)}
 .stagger:not(.in)>*{opacity:0}
 @media(max-width:820px){.mega{grid-template-columns:repeat(2,1fr)}.mega .mtile{min-height:25vh}}
 @media(max-width:600px){.kgrid{grid-template-columns:1fr}section{padding:70px 0}.okrow{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:16px 0}.okrow .ok-n{grid-column:1/-1}.okrow .ok-d{align-self:center}.band{min-height:44vh}}
-@media(prefers-reduced-motion:reduce){.js .seq{height:100vh}.pin .photo{animation:none}.scrollcue{animation:none}.reveal,.stagger>*{opacity:1!important;transform:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){.scrollcue{animation:none}.reveal,.stagger>*{opacity:1!important;transform:none!important;animation:none!important}}
 /* DOJAZD */
 .dojazd{padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:var(--green);color:#fff}
 .djpanel{padding:80px clamp(24px,4.5vw,64px);max-width:640px;justify-self:end;width:100%}
@@ -225,7 +249,7 @@ footer a{color:var(--gold-lt)}
 @media(max-width:900px){.przg{grid-template-columns:1fr;gap:52px}.talerz{left:auto;right:12px;width:118px;height:118px}.talerz b{font-size:50px;line-height:36px}}
 </style>
 <link rel="icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/v2/assets/wspolne.css?v=6">
+<link rel="stylesheet" href="/v2/assets/wspolne.css?v=7">
 </head>
 <body class="nojs">
 
@@ -244,17 +268,15 @@ footer a{color:var(--gold-lt)}
   </div>
 </nav>
 
-<section class="seq" id="top">
-  <div class="pin">
-    <picture><img src="/img/dom-rower-1200.webp" srcset="/img/dom-rower-800.webp 800w, /img/dom-rower-1200.webp 1200w, /img/dom-rower-1800.webp 1800w" sizes="(max-width:900px) 100vw, 60vw" width="1200" height="1600" alt="Ceglana leśniczówka w słońcu, przed drzwiami żółty rower i dwa koty" fetchpriority="high"></picture>
-    <div class="shade"></div>
-    <div class="brand"><h1 class="wm">Gajówka<em>i Apartamenty</em></h1></div>
+<section class="front" id="top">
+  <picture><source media="(max-width:768px)" srcset="/img/dom-tecza-tel-800.webp 800w, /img/dom-tecza-tel-1240.webp 1240w" sizes="100vw"><img src="/img/dom-tecza-1440.webp" srcset="/img/dom-tecza-1440.webp 1440w, /img/dom-tecza-2262.webp 2262w" sizes="100vw" width="2262" height="1590" fetchpriority="high" alt="Gajówka, ceglana leśniczówka z XIX wieku pod tęczą, w lesie koło Węgorzewa na Mazurach"></picture>
+  <div class="ft">
+    <div class="ftag">Mazury, las pod Węgorzewem</div>
+    <h1>Gajówka <em>i Apartamenty</em></h1>
+    <p>Ceglana leśniczówka z XIX wieku i trzy apartamenty w środku lasu. Balia pod gwiazdami, sauna i Kanał Mazurski 700 metrów od progu.</p>
+    <div class="kcta"><a href="/v2/rezerwacja.html" class="btn btn-gold">Sprawdź wolne terminy</a><a href="/v2/obiekty.html" class="btn btn-ghost">Domy i ceny</a></div>
   </div>
-  <div class="herofoot">
-    <div class="hfl"><p>Ceglana leśniczówka i trzy apartamenty w mazurskim lesie. Do jeziora Mamry masz 5 minut autem.</p>
-    <a class="oceny" href="#opinie" aria-label="Oceny gości: 9,8 na 10 na Booking, 4,9 na 5 w Google, 4,86 na 5 na Airbnb"><span><b>9,8</b>/10 Booking</span><span><b>4,9</b>/5 Google</span><span><b>4,86</b>/5 Airbnb</span></a></div>
-    <div class="kcta"><a href="/v2/rezerwacja.html" class="btn btn-gold">Wolne terminy</a><a href="/v2/obiekty.html" class="btn btn-ghost">Domy i ceny</a></div>
-  </div>
+  <a class="oc" href="#opinie" aria-label="Oceny gości: 9,8 na 10 na Booking.com, 4,9 na 5 w Google, 4,86 na 5 na Airbnb, 4,8 na 5 na Slowhop. Miejscówka Roku 2024 z psyjacielem w Aloha Camp"><span><b>9,8<small>/10</small></b><i>Booking.com</i></span><span><b>4,9<small>/5</small></b><i>Google</i></span><span><b>4,86<small>/5</small></b><i>Airbnb</i></span><span><b>4,8<small>/5</small></b><i>Slowhop</i></span><span class="nag"><b>Miejscówka Roku 2024</b><i>z psyjacielem, Aloha Camp</i></span></a>
 </section>
 
 
