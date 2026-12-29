@@ -439,7 +439,11 @@ async function main() {
     // Write per-object ICS (even if empty — valid VCALENDAR placeholder)
     const ics = buildIcs(objectName, slug, merged);
     const icsPath = path.join(CAL_DIR, `${slug}.ics`);
-    fs.writeFileSync(icsPath, ics, 'utf8');
+    // Zapisz tylko przy prawdziwej zmianie (sam znacznik czasu DTSTAMP nią nie jest),
+    // żeby nie publikować strony od nowa przy każdym sprawdzeniu.
+    const bezCzasu = (t) => t.replace(/^DTSTAMP:.*$/gm, '').replace(/\r/g, '');
+    const stary = fs.existsSync(icsPath) ? fs.readFileSync(icsPath, 'utf8') : '';
+    if (bezCzasu(stary) !== bezCzasu(ics)) fs.writeFileSync(icsPath, ics, 'utf8');
   }
 
   // Write availability.json

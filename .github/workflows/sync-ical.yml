@@ -5,6 +5,7 @@ on:
     - cron: '7,22,37,52 * * * *'   # co 15 minut (GitHub i tak pomija część uruchomień; pełne godziny są najgorsze)
   workflow_dispatch:          # manual trigger button
   push:
+    branches: [main]       # nie na tagach i kopiach zapasowych
     paths:
       - 'availability/sources.json'
       - 'availability/manual-blocks.json'
@@ -24,6 +25,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -42,5 +45,11 @@ jobs:
             echo "no changes"
           else
             git commit -m "chore(ical): sync availability $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
+            # ktoś mógł w tym czasie wysłać zmiany: dociągnij i spróbuj ponownie
+            for i in 1 2 3; do
+              git pull -q --rebase -X theirs origin main && git push origin HEAD:main && exit 0
+              git rebase --abort 2>/dev/null || true
+              sleep 5
+            done
+            exit 1
           fi
