@@ -86,14 +86,14 @@
       "source": "Airbnb+Booking"
     },
     {
-      "from": "2027-06-12",
-      "to": "2027-06-14",
-      "source": "Booking"
+      "from": "2027-05-31",
+      "to": "2027-06-25",
+      "source": "Airbnb+Booking"
     },
     {
       "from": "2027-09-01",
       "to": "2029-06-30",
-      "source": "Airbnb+Alohacamp"
+      "source": "Airbnb+Alohacamp+Booking"
     }
   ],
   "Wilcza Polana": [

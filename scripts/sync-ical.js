@@ -219,7 +219,7 @@ function mergeRanges(ranges) {
       const srcs = new Set(
         String(last.source || '').split('+').map((s) => s.trim()).filter(Boolean)
       );
-      if (cur.source) srcs.add(cur.source);
+      for (const x of String(cur.source || '').split('+').map((v) => v.trim()).filter(Boolean)) srcs.add(x);
       last.source = Array.from(srcs).join('+');
     } else {
       out.push({ ...cur });
@@ -249,16 +249,26 @@ function isSalesClosure(key, summary, fromIso, toIso) {
   return nightsBetween(fromIso, toIso) >= DLUGA_BLOKADA_NOCY;
 }
 
-function applyOpenWindows(ranges, windows) {
+// Wycina podane okresy z zakresów, które spełniają warunek.
+function cutWindows(ranges, windows, matches) {
   let out = ranges;
   for (const w of Array.isArray(windows) ? windows : []) {
     if (!w || !/^\d{4}-\d\d-\d\d$/.test(w.od) || !/^\d{4}-\d\d-\d\d$/.test(w.do) || w.do <= w.od) continue;
     out = out.flatMap((r) => {
-      if (!r.closure || r.to <= w.od || r.from >= w.do) return [r];
+      if (!matches(r) || r.to <= w.od || r.from >= w.do) return [r];
       return [{ ...r, to: w.od }, { ...r, from: w.do }].filter((x) => x.from < x.to);
     });
   }
-  return out.map(({ closure, ...r }) => r);
+  return out;
+}
+
+// Dom bywa na Bookingu sprzedawany też jako osobne pokoje ("pokoje" w sources.json).
+// Zajęty choć jeden pokój = cały dom niedostępny. Wyjątek: okresy "tylkoCalyDom", w których
+// pokoje są zamknięte celowo, bo sprzedawany jest wyłącznie cały dom.
+function applyOwnerWindows(ranges, cfg) {
+  const a = cutWindows(ranges, cfg.otwarte, (r) => r.closure);
+  const b = cutWindows(a, cfg.tylkoCalyDom, (r) => r.room);
+  return b.map(({ closure, room, ...r }) => r);
 }
 
 // -------------------- iCal output --------------------
@@ -328,6 +338,13 @@ async function main() {
 
   if (!fs.existsSync(CAL_DIR)) fs.mkdirSync(CAL_DIR, { recursive: true });
 
+  let previous = {};
+  try {
+    previous = JSON.parse(fs.readFileSync(OUT_AVAIL, 'utf8'));
+  } catch (err) {
+    console.error(`[warn] No previous availability.json: ${err.message}`);
+  }
+
   const availability = {};
   const counts = {};
   let hadError = false;
@@ -353,12 +370,15 @@ async function main() {
     }
 
     // External iCal sources
-    const sourceKeys = ['airbnb', 'booking', 'slowhop', 'alohacamp'];
-    for (const key of sourceKeys) {
-      const url = cfg[key];
+    const feeds = ['airbnb', 'booking', 'slowhop', 'alohacamp'].map((key) => ({ key, url: cfg[key], room: '' }));
+    for (const [room, url] of Object.entries(cfg.pokoje || {})) feeds.push({ key: 'booking', url, room });
+    let feedFailed = false;
+    for (const { key, url, room } of feeds) {
       if (!url) continue;
+      const feedName = room ? `${key} (${room})` : key;
       try {
         const text = await httpGet(url);
+        if (!/BEGIN:VCALENDAR/.test(text)) throw new Error('not a calendar');
         const events = parseIcs(text);
         let kept = 0;
         let keptUnknown = 0;
@@ -381,6 +401,7 @@ async function main() {
             to: toIso,
             source: sourceLabel,
             closure: isSalesClosure(key, ev.summary, fromIso, toIso),
+            room: Boolean(room),
             // NOTE: deliberately NOT storing original UID / SUMMARY / DESCRIPTION —
             // those leak guest names (Slowhop "Oskar - 1268257 finalized"),
             // reservation IDs, and Airbnb last4 phone / URL. Scrubbed by design.
@@ -388,14 +409,18 @@ async function main() {
           if (matched) kept++; else keptUnknown++;
         }
         const tag = keptUnknown > 0 ? `${kept} kept, ${keptUnknown} unknown-format kept` : `${kept} events kept`;
-        console.error(`[ok] ${objectName} <- ${key}: ${tag}`);
+        console.error(`[ok] ${objectName} <- ${feedName}: ${tag}`);
       } catch (err) {
         hadError = true;
-        console.error(`[err] ${objectName} <- ${key}: ${err.message}`);
+        feedFailed = true;
+        console.error(`[err] ${objectName} <- ${feedName}: ${err.message}`);
       }
     }
 
-    const merged = mergeRanges(applyOpenWindows(ranges, cfg.otwarte));
+    // Portal nie odpowiedział: zostaw też poprzednie blokady, żeby zajęte terminy się nie otworzyły.
+    const kept = applyOwnerWindows(ranges, cfg);
+    if (feedFailed && Array.isArray(previous[objectName])) kept.push(...previous[objectName]);
+    const merged = mergeRanges(kept);
     availability[objectName] = merged;
     counts[objectName] = merged.length;
 
