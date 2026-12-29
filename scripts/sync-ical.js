@@ -262,7 +262,8 @@ function cutWindows(ranges, windows, matches) {
   return out;
 }
 
-// Dom bywa na Bookingu sprzedawany też jako osobne pokoje ("pokoje" w sources.json).
+// Zasada właściciela: poza sezonem Gajówka idzie na Bookingu na 4 osobne pokoje ("pokoje"
+// w sources.json), w sezonie wynajmowany jest cały dom dla 12 osób, a pokoje są zamknięte.
 // Zajęty choć jeden pokój = cały dom niedostępny. Wyjątek: okresy "tylkoCalyDom", w których
 // pokoje są zamknięte celowo, bo sprzedawany jest wyłącznie cały dom.
 function applyOwnerWindows(ranges, cfg) {
