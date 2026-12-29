@@ -383,13 +383,13 @@ footer a{color:var(--gold-lt)}
     <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=54.17581%2C21.59461&amp;travelmode=driving" target="_blank" rel="noopener">Nawiguj do skrętu w las</a>
     <h3 class="djh">Ostatnie 3 km</h3>
     <ol class="djkroki">
-      <li>Skręć w las przy czerwonym napisie <b>„Sołtys”</b></li>
+      <li>W Kamieniu skręć w las przy czerwonym napisie <b>„Sołtys”</b></li>
       <li>Po ok. 600 m <b>w lewo</b></li>
       <li>Po ok. 1,5 km <b>znów w lewo</b></li>
       <li>Po ok. 600 m <b>w prawo</b> i jesteś na miejscu</li>
     </ol>
-    <img class="djmapka" src="/img/dojazd-las.svg" width="900" height="796" loading="lazy" alt="Mapka: od skrętu w las za Surwilami do Gajówki, około 3 km">
-    <p class="djlas"><b>Nie jedź przez Leśniewo.</b> Nawigacja często skraca tamtędy, ale po deszczu ta droga bywa nieprzejezdna. Droga przez las od Surwil latem jest dobra dla każdego auta. Wczesną wiosną, jesienią i zimą bywa błoto, a śniegu nikt nie odgarnia. Nie wiesz, którędy jechać? Zadzwoń do Pana Janusza: <a href="tel:+48608502327" style="color:#f0c98a;font-weight:600;white-space:nowrap">608 502 327</a></p>
+    <img class="djmapka" src="/img/dojazd-las.svg?v=2" width="900" height="1138" loading="lazy" alt="Mapka: od skrętu w las w Kamieniu do Gajówki, około 3 km. Droga z Google Maps od strony Leśniewa jest przekreślona.">
+    <p class="djlas"><b>Nie jedź od strony Leśniewa.</b> Google Maps skręca tam z drogi 650, ale po deszczu ta droga bywa nieprzejezdna. Skręt w las jest w Kamieniu, który Google podpisuje jako Surwile. Droga z Kamienia latem jest dobra dla każdego auta. Wczesną wiosną, jesienią i zimą bywa błoto, a śniegu nikt nie odgarnia. Nie wiesz, którędy jechać? Zadzwoń do Pana Janusza: <a href="tel:+48608502327" style="color:#f0c98a;font-weight:600;white-space:nowrap">608 502 327</a></p>
     <h3>Ile się jedzie?</h3>
     <div class="djform"><input id="djfrom" type="text" autocomplete="off" aria-label="Skąd jedziesz?" placeholder="Skąd jedziesz?"><button id="djgo" type="button">Pokaż trasę</button></div>
     <div class="djresult" id="djresult" role="status"></div>
@@ -451,7 +451,7 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 <script>
 (function(){
   if(typeof L==='undefined')return;
-  var GAJ=[54.1975,21.5968],SKRET=[54.17581,21.59461]; // do skrętu w las za Surwilami; Google nie zna drogi od tej strony i skraca przez Leśniewo
+  var GAJ=[54.1975,21.5968],SKRET=[54.17581,21.59461]; // do skrętu w las w Kamieniu (Google podpisuje go „Surwile”); Google sam prowadzi od drogi 650, od strony Leśniewa
   var LAS=[[54.17581,21.59461],[54.17588,21.59465],[54.17625,21.59489],[54.17674,21.59531],[54.17876,21.59751],[54.18063,21.59951],[54.18084,21.59948],[54.18117,21.59932],[54.18335,21.59795],[54.18581,21.59639],[54.18589,21.59639],[54.18597,21.59643],[54.18952,21.60023],[54.19251,21.60336],[54.19323,21.60138],[54.19401,21.59925],[54.19555,21.59507],[54.19696,21.59655],[54.19742,21.59707],[54.19747,21.59674]];
   var map=L.map('djmap',{scrollWheelZoom:false}).setView([53.6,21.1],7);
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'&copy; Esri, HERE, Garmin, &copy; OpenStreetMap'}).addTo(map);
