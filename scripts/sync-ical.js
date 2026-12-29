@@ -228,48 +228,50 @@ function mergeRanges(ranges) {
   return out;
 }
 
-// -------------------- Okresy otwarte przez właściciela --------------------
+// -------------------- Reguły łączenia linków --------------------
+//
+// ZASADA WŁAŚCICIELA: terminy otwierają się i zamykają wyłącznie z linków.
+// Nie wpisuj tu ani w sources.json żadnych dat otwarcia.
+//
+// 1. Każda blokada z Airbnb, Bookingu i Slowhop zamyka termin.
+// 2. Alohacamp sprzedaje tylko kilka miesięcy naprzód, a całą dalszą przyszłość oddaje jako
+//    jedną "Manual reservation" na ok. 2 lata, której początek co dzień przesuwa się o dzień.
+//    To limit kalendarza, nie rezerwacja: w ciągu najbliższego roku decydują inne linki.
+// 3. Pokoje Gajówki ("pokoje"): poza sezonem dom idzie na Bookingu na 4 pokoje, w sezonie
+//    wynajmowany jest w całości i wtedy wszystkie pokoje są zamknięte naraz. Dlatego noc,
+//    w której zajęta jest tylko część pokoi, zamyka cały dom, a noc z zamkniętym kompletem
+//    pokoi zostawiamy linkom całego domu (Airbnb i Booking).
 
-// Airbnb ("Not available") i Alohacamp ("Manual reservation") oddają wyłączoną sprzedaż
-// jako jedną blokadę na wiele miesięcy. Właściciel może mieć w tym czasie otwarte terminy
-// gdzie indziej (Booking, telefon). Takie okresy wpisuje się w sources.json, np.
-//   "otwarte": [{ "od": "2027-06-01", "do": "2027-09-01" }]   ("do" = ostatni dzień wyjazdu)
-// i tylko w nich pomijamy blokady bez gościa od 30 nocy w górę. Rezerwacje ("Reserved"),
-// krótkie blokady i wszystko z Bookingu blokują zawsze. Bez wpisu nic się nie otwiera:
-// brak blokady w kalendarzu Bookingu NIE znaczy, że termin jest tam w sprzedaży.
-const DLUGA_BLOKADA_NOCY = 30;
+const LIMIT_KALENDARZA_NOCY = 365;
 
 function nightsBetween(fromIso, toIso) {
   return Math.round((Date.parse(toIso) - Date.parse(fromIso)) / 86400000);
 }
 
-function isSalesClosure(key, summary, fromIso, toIso) {
-  if (key !== 'airbnb' && key !== 'alohacamp') return false;
-  if (!/not available|manual reservation/i.test(summary || '')) return false;
-  return nightsBetween(fromIso, toIso) >= DLUGA_BLOKADA_NOCY;
+function addDays(iso, n) {
+  return new Date(Date.parse(iso) + n * 86400000).toISOString().slice(0, 10);
 }
 
-// Wycina podane okresy z zakresów, które spełniają warunek.
-function cutWindows(ranges, windows, matches) {
-  let out = ranges;
-  for (const w of Array.isArray(windows) ? windows : []) {
-    if (!w || !/^\d{4}-\d\d-\d\d$/.test(w.od) || !/^\d{4}-\d\d-\d\d$/.test(w.do) || w.do <= w.od) continue;
-    out = out.flatMap((r) => {
-      if (!matches(r) || r.to <= w.od || r.from >= w.do) return [r];
-      return [{ ...r, to: w.od }, { ...r, from: w.do }].filter((x) => x.from < x.to);
-    });
+function isCalendarLimit(key, summary, fromIso, toIso) {
+  return (
+    key === 'alohacamp' &&
+    /^\s*manual reservation/i.test(summary || '') &&
+    nightsBetween(fromIso, toIso) >= LIMIT_KALENDARZA_NOCY
+  );
+}
+
+// Noce zajęte w części pokoi, ale nie we wszystkich. roomFeeds: tablica list zakresów.
+function partlyBookedNights(roomFeeds) {
+  if (roomFeeds.length < 2) return [];
+  const closed = new Map();
+  for (const feed of roomFeeds) {
+    const nights = new Set();
+    for (const r of feed) for (let d = r.from; d < r.to; d = addDays(d, 1)) nights.add(d);
+    for (const d of nights) closed.set(d, (closed.get(d) || 0) + 1);
   }
-  return out;
-}
-
-// Zasada właściciela: poza sezonem Gajówka idzie na Bookingu na 4 osobne pokoje ("pokoje"
-// w sources.json), w sezonie wynajmowany jest cały dom dla 12 osób, a pokoje są zamknięte.
-// Zajęty choć jeden pokój = cały dom niedostępny. Wyjątek: okresy "tylkoCalyDom", w których
-// pokoje są zamknięte celowo, bo sprzedawany jest wyłącznie cały dom.
-function applyOwnerWindows(ranges, cfg) {
-  const a = cutWindows(ranges, cfg.otwarte, (r) => r.closure);
-  const b = cutWindows(a, cfg.tylkoCalyDom, (r) => r.room);
-  return b.map(({ closure, room, ...r }) => r);
+  return [...closed]
+    .filter(([, n]) => n < roomFeeds.length)
+    .map(([d]) => ({ from: d, to: addDays(d, 1), source: 'Booking' }));
 }
 
 // -------------------- iCal output --------------------
@@ -373,6 +375,9 @@ async function main() {
     // External iCal sources
     const feeds = ['airbnb', 'booking', 'slowhop', 'alohacamp'].map((key) => ({ key, url: cfg[key], room: '' }));
     for (const [room, url] of Object.entries(cfg.pokoje || {})) feeds.push({ key: 'booking', url, room });
+    const roomFeeds = [];
+    const today = new Date().toISOString().slice(0, 10);
+    let airbnbOk = false;
     let feedFailed = false;
     for (const { key, url, room } of feeds) {
       if (!url) continue;
@@ -381,13 +386,21 @@ async function main() {
         const text = await httpGet(url);
         if (!/BEGIN:VCALENDAR/.test(text)) throw new Error('not a calendar');
         const events = parseIcs(text);
+        const target = room ? [] : ranges;
+        if (room) roomFeeds.push(target);
+        if (key === 'airbnb') airbnbOk = true;
         let kept = 0;
         let keptUnknown = 0;
         for (const ev of events) {
-          const fromIso = ymdToIso(ev.dtstart);
+          let fromIso = ymdToIso(ev.dtstart);
           const toIso = ymdToIso(ev.dtend);
           if (!fromIso || !toIso) continue;
           if (toIso <= fromIso) continue;
+          if (airbnbOk && isCalendarLimit(key, ev.summary, fromIso, toIso)) {
+            const yearAhead = addDays(today, LIMIT_KALENDARZA_NOCY);
+            if (fromIso < yearAhead) fromIso = yearAhead;
+            if (toIso <= fromIso) continue;
+          }
           // Defensive: if SUMMARY doesn't match any known "blocked" pattern, we
           // still keep the event (treat as block) but tag source=unknown so
           // someone reviewing availability.json can spot an unfamiliar format.
@@ -397,12 +410,10 @@ async function main() {
           const sourceLabel = matched
             ? key.charAt(0).toUpperCase() + key.slice(1)
             : 'unknown';
-          ranges.push({
+          target.push({
             from: fromIso,
             to: toIso,
             source: sourceLabel,
-            closure: isSalesClosure(key, ev.summary, fromIso, toIso),
-            room: Boolean(room),
             // NOTE: deliberately NOT storing original UID / SUMMARY / DESCRIPTION —
             // those leak guest names (Slowhop "Oskar - 1268257 finalized"),
             // reservation IDs, and Airbnb last4 phone / URL. Scrubbed by design.
@@ -419,7 +430,7 @@ async function main() {
     }
 
     // Portal nie odpowiedział: zostaw też poprzednie blokady, żeby zajęte terminy się nie otworzyły.
-    const kept = applyOwnerWindows(ranges, cfg);
+    const kept = [...ranges, ...partlyBookedNights(roomFeeds)];
     if (feedFailed && Array.isArray(previous[objectName])) kept.push(...previous[objectName]);
     const merged = mergeRanges(kept);
     availability[objectName] = merged;

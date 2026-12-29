@@ -2,7 +2,7 @@ name: Sync iCal from Airbnb/Booking
 
 on:
   schedule:
-    - cron: '*/30 * * * *'   # co 30 minut
+    - cron: '7,22,37,52 * * * *'   # co 15 minut (GitHub i tak pomija część uruchomień; pełne godziny są najgorsze)
   workflow_dispatch:          # manual trigger button
   push:
     paths:
