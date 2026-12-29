@@ -81,12 +81,12 @@
       "source": "Alohacamp"
     },
     {
-      "from": "2026-12-31",
-      "to": "2027-01-03",
-      "source": "Booking"
+      "from": "2026-12-27",
+      "to": "2027-06-01",
+      "source": "Airbnb+Booking"
     },
     {
-      "from": "2027-12-29",
+      "from": "2027-09-01",
       "to": "2029-06-30",
       "source": "Airbnb+Alohacamp"
     }
