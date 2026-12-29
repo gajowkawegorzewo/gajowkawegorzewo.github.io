@@ -1,5 +1,11 @@
 {
-  "Gajówka": [],
+  "Gajówka": [
+    {
+      "from": "2027-06-12",
+      "to": "2027-06-14",
+      "source": "Booking"
+    }
+  ],
   "Wilcza Polana": [],
   "Sen Gajowego": [],
   "Leśne pogaduchy": []

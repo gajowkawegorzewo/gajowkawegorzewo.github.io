@@ -1,7 +1,7 @@
 {
   "Gajówka": {
     "slug": "gajowka",
-    "otwarte": [{ "od": "2027-06-01", "do": "2027-09-01" }],
+    "otwarte": [{ "od": "2027-05-26", "do": "2027-09-01" }],
     "airbnb": "https://www.airbnb.pl/calendar/ical/1523749688583205773.ics?t=7286c1c83e2544e1ac44a89a7e975dd0",
     "booking": "https://ical.booking.com/v1/export?t=7cd6d253-2007-4655-ad1f-5c7e79c56b75",
     "slowhop": "https://slowhop.com/icalendar-export/api-v1/027e6ac401953bf418c67b0b101397ee.ics",
