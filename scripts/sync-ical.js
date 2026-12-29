@@ -228,6 +228,34 @@ function mergeRanges(ranges) {
   return out;
 }
 
+// -------------------- Zamknięta sprzedaż na portalu ≠ rezerwacja --------------------
+
+// Airbnb ("Not available") i Alohacamp ("Manual reservation") potrafią oddać jedną
+// blokadę na rok albo dwa lata: to wyłączona sprzedaż na tym portalu, nie goście.
+// Taka blokada nie może zamykać kalendarza na stronie. Zasady:
+//  - dotyczy tylko blokad bez gościa ("Reserved" zostaje zawsze) od 90 nocy w górę,
+//  - tylko gdy udało się pobrać kalendarz Bookingu (to on wtedy decyduje, co zajęte),
+//  - terminy dalej niż rok od dziś zostają zamknięte.
+const DLUGA_BLOKADA_NOCY = 90;
+const HORYZONT_DNI = 365;
+
+function nightsBetween(fromIso, toIso) {
+  return Math.round((Date.parse(toIso) - Date.parse(fromIso)) / 86400000);
+}
+
+function isSalesClosure(key, summary, fromIso, toIso) {
+  if (key !== 'airbnb' && key !== 'alohacamp') return false;
+  if (!/not available|manual reservation/i.test(summary || '')) return false;
+  return nightsBetween(fromIso, toIso) >= DLUGA_BLOKADA_NOCY;
+}
+
+function applySalesClosures(ranges, bookingOk) {
+  const horizon = new Date(Date.now() + HORYZONT_DNI * 86400000).toISOString().slice(0, 10);
+  return ranges
+    .map(({ closure, ...r }) => (closure && bookingOk && r.from < horizon ? { ...r, from: horizon } : r))
+    .filter((r) => r.from < r.to);
+}
+
 // -------------------- iCal output --------------------
 
 function pad2(n) {
@@ -307,6 +335,7 @@ async function main() {
     }
 
     const ranges = [];
+    let bookingOk = false;
 
     // Manual blocks first
     const manualEntries = Array.isArray(manual[objectName]) ? manual[objectName] : [];
@@ -327,6 +356,7 @@ async function main() {
       try {
         const text = await httpGet(url);
         const events = parseIcs(text);
+        if (key === 'booking' && /BEGIN:VCALENDAR/.test(text)) bookingOk = true;
         let kept = 0;
         let keptUnknown = 0;
         for (const ev of events) {
@@ -347,6 +377,7 @@ async function main() {
             from: fromIso,
             to: toIso,
             source: sourceLabel,
+            closure: isSalesClosure(key, ev.summary, fromIso, toIso),
             // NOTE: deliberately NOT storing original UID / SUMMARY / DESCRIPTION —
             // those leak guest names (Slowhop "Oskar - 1268257 finalized"),
             // reservation IDs, and Airbnb last4 phone / URL. Scrubbed by design.
@@ -361,7 +392,7 @@ async function main() {
       }
     }
 
-    const merged = mergeRanges(ranges);
+    const merged = mergeRanges(applySalesClosures(ranges, bookingOk));
     availability[objectName] = merged;
     counts[objectName] = merged.length;
 

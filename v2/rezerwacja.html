@@ -234,8 +234,8 @@ function renderFreeList(){
   top.forEach(function(w){
     var label=w.openEnd?formatPLDate(w.from)+' → dalej':formatPLDate(w.from)+' — '+formatPLDate(w.to);
     var nl=w.nights===1?'noc':(w.nights<5?'noce':'nocy');
-    html+='<li class="free-item" data-apt="'+w.apt+'" data-from="'+w.from+'" data-to="'+w.to+'" data-open="'+(w.openEnd?1:0)+'" onclick="pickFreeTerm(this)">'+
-      '<span class="free-apt">'+w.apt+'</span><span class="free-date">'+label+'</span><span class="nights">'+w.nights+' '+nl+'</span></li>';
+    html+='<li class="free-item" data-apt="'+w.apt+'" data-from="'+w.from+'" data-to="'+w.to+'" data-open="'+(w.openEnd||w.nights>14?1:0)+'" onclick="pickFreeTerm(this)">'+
+      '<span class="free-apt">'+w.apt+'</span><span class="free-date">'+label+'</span><span class="nights">'+(w.nights>14?'do wyboru':w.nights+' '+nl)+'</span></li>';
   });
   box.innerHTML=html+'</ul>';box.style.display='block';
 }
