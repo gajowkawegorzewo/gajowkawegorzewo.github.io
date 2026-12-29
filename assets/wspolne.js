@@ -9,7 +9,7 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){ustaw(false);b.focus();}});
   }
   var p=document.createElement('div');p.className='pasek';
-  p.innerHTML='<a href="tel:+48574753831">Zadzwoń</a><a href="/v2/#dojazd">Dojazd</a><a href="/v2/rezerwacja.html">Wolne terminy</a>';
+  p.innerHTML='<a href="tel:+48574753831">Zadzwoń</a><a href="/#dojazd">Dojazd</a><a href="/rezerwacja.html">Wolne terminy</a>';
   document.body.appendChild(p);
   // zabezpieczenie: po chwili wszystko jest widoczne, nawet gdy przeglądarka zgubi zdarzenie przewijania
   window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(x){x.classList.add('in');});},1500);});

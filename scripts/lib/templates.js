@@ -177,7 +177,7 @@ function blogPostTemplate({ title, description, content, slug, date, tags = [] }
     <div class="cta-box">
         <h3>Planujesz wyjazd na Mazury?</h3>
         <p>Gajówka to idealne miejsce na relaks blisko natury, z dala od zgiełku miasta.</p>
-        <a href="/#rezerwacja" class="btn">Zarezerwuj termin</a>
+        <a href="/rezerwacja.html" class="btn">Zarezerwuj termin</a>
     </div>
 
     <div id="ai-info" class="ai-disclosure-note" style="margin:28px 0 0; padding:14px 18px; border-left:4px solid #c5a059; border-radius:0 6px 6px 0; background:#f6efd9; color:#3b3220; font-size:14px; line-height:1.6;"><strong>Jak powstał ten wpis.</strong> Tekst został przygotowany z pomocą sztucznej inteligencji (AI) na podstawie publicznie dostępnych informacji. Mógł się zdezaktualizować — przed wyjazdem sprawdź szczegóły u organizatora lub na oficjalnej stronie wydarzenia.</div>

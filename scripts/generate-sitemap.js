@@ -9,7 +9,7 @@ const path = require('path');
 const BASE_URL = 'https://gajowkawegorzewo.pl';
 
 async function generateSitemap() {
-  const urls = [BASE_URL + '/'];
+  const urls = [BASE_URL + '/', ...['obiekty', 'atrakcje', 'rezerwacja', 'pytania', 'o-nas', 'las-grzybobranie', 'nocleg-mamerki', 'nocleg-wilczy-szaniec', 'nocleg-sztynort'].map((n) => `${BASE_URL}/${n}.html`)];
   
   // Scan blog directory
   const blogDir = path.resolve(__dirname, '../blog');

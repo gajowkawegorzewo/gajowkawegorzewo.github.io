@@ -112,3 +112,9 @@ footer .fnav{margin:10px 0;display:flex;gap:6px 18px;justify-content:center;flex
   .para{grid-template-columns:1fr;gap:26px}.para img{aspect-ratio:4/3}.para.odwr img{order:0}
   .pyt summary{font-size:23px}.pyt details p{padding-right:0}
 }
+/* wybór języka w menu */
+nav .jez{display:inline-flex;align-items:center;gap:9px}
+nav .links .jez a{padding:4px 1px;letter-spacing:.6px;opacity:.8}
+nav .links .jez a.on{opacity:1;border-bottom:1px solid currentColor}
+@media(max-width:900px){nav .jez{gap:12px;margin-top:4px}nav .links .jez a,body.sub nav .links .jez a{font-size:17px;padding:9px 12px}}
+@media(min-width:901px) and (max-width:1120px){nav .links{gap:13px}nav .jez{gap:8px}nav .jez a.on{display:none}}
