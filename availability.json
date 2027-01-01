@@ -81,7 +81,7 @@
       "source": "Alohacamp"
     },
     {
-      "from": "2026-12-29",
+      "from": "2026-12-30",
       "to": "2027-05-26",
       "source": "Airbnb+Booking"
     },
@@ -148,9 +148,9 @@
       "source": "Booking"
     },
     {
-      "from": "2028-01-02",
+      "from": "2028-01-01",
       "to": "2030-01-02",
-      "source": "Alohacamp"
+      "source": "Airbnb+Alohacamp"
     }
   ],
   "Sen Gajowego": [
@@ -220,9 +220,9 @@
       "source": "Booking"
     },
     {
-      "from": "2028-01-02",
+      "from": "2028-01-01",
       "to": "2030-01-02",
-      "source": "Alohacamp"
+      "source": "Airbnb+Alohacamp"
     }
   ],
   "Leśne pogaduchy": [
